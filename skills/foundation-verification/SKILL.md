@@ -1,0 +1,27 @@
+---
+name: foundation-verification
+description: Run the second, complete verification pass after implementation and cleanup. Use before opening a pull request for substantial work to prove the real artifact, inspect the final UI and diff, and obtain independent review.
+---
+
+# Second verification and inspection
+
+This is the final quality pass. Verify the exact committed candidate, not an earlier working state or cached proxy.
+
+## Process
+
+1. Pin the candidate commit and compare the complete diff with the intended base. Check scope, unrelated changes, generated files, comments, suppressions, secrets, dependency and license changes.
+2. Run the repository's declared format, lint, type, unit, integration, build, browser, accessibility, and security checks that apply. Do not add a custom verification framework when native tools already cover the requirement.
+3. Run browser checks against the production build or the closest real deployment artifact. Exercise the main user journey and relevant failure/recovery paths.
+4. Manually inspect the rendered product at representative desktop and mobile sizes. Check hierarchy, spacing, typography, responsive behavior, keyboard focus, reduced motion, empty/error states, and visual consistency with the approved HTML design.
+5. Review the final code for unnecessary complexity, hardcoding, duplicated logic, hidden fallbacks, unsafe boundaries, unhandled concurrency, weak assertions, and unused dependencies.
+6. Obtain a genuinely independent review for consequential work when an available fresh agent can inspect the actual diff. Keep standards and spec/behavior review separate. If no independent reviewer is available, state that limitation and perform the available deterministic checks.
+7. Distinguish agent-run browser inspection from actual human review. For substantial user-facing work, a human must inspect the real running artifact before the work is declared complete. An agent screenshot review is not a human inspection. If a human inspection has not happened, report it as outstanding and do not claim the final acceptance gate is complete. For non-user-facing work, mark human UI inspection N/A with a reason.
+8. Fix actionable findings, then rerun the checks affected by those fixes. Verify the exact final head.
+
+## Report
+
+Record the tested commit, commands and results, browser scenarios, accessibility results, independent review status, manual-inspection status, user-testing status, and unresolved limitations in the GitHub issue.
+
+## Exit criteria
+
+All required checks pass on the final candidate, the real artifact has been inspected, actionable review findings are resolved or explicitly accepted, and any missing human/user validation is disclosed. Hand off to `foundation-pull-request`.

@@ -29,7 +29,7 @@ Use the following preferred choices for the web starter. Resolve exact compatibl
 | Type checking                | Oxc (tsrs), subject to qualification | Preferred evaluation target; retain supported TypeScript checking until equivalence is verified |
 | Unit and integration tests   | Vitest                               | Real behavior, isolated fixtures and focused regression tests                                   |
 | Browser end-to-end tests     | Playwright                           | Actual user journeys and browser verification                                                   |
-| Engineering method           | pstack                               | Host-managed native skills and applicable playbooks                                             |
+| Engineering philosophy       | Poteto principles                    | Small, verifiable work units; experience first; subtract before adding; prove the real artifact |
 | SDD                          | GitHub Spec Kit                      | Native and optional for material feature complexity                                             |
 | Collaboration and CI         | GitHub Issues, PRs, Actions          | One engineering coordination surface; deterministic CI                                          |
 | AI services                  | Magpie                               | External host-managed model, provider, client, MCP and Skills configuration                     |
@@ -77,20 +77,13 @@ Choose storage according to its consistency and transaction semantics. Never use
 
 Verify current quotas, limits, runtime compatibility, security and pricing before enabling services. Use safe development recipients or fixtures for email. Do not initiate paid upgrades, resource creation, real email delivery, DNS changes, or deployment without the required authorization.
 
-## Delivery workflow and local execution
+## Phase-based delivery and local execution
 
-Use a staged workflow when the work is substantial enough to benefit from it; do not turn it into mandatory ceremony for every change.
+Substantial product work follows the separate phase skills in `foundation-workflow`. Do not collapse discovery, prototyping, design, implementation, integration testing, cleanup, final verification, and PR delivery into one generic prompt or one implementation pass. Each phase skill defines its own input, output, scope, and exit criteria. Small, obvious changes use the direct `foundation-quick-change` path.
 
-1. Clarify the desired outcome and observable acceptance.
-2. Create a quick prototype to answer the main product question. For a UI feature, use a runnable or self-contained HTML prototype to make visual hierarchy, interactions, and responsive behavior reviewable before production implementation. For non-visual work, use an executable spike or concrete examples instead.
-3. Implement the first working pass. Keep it focused on behavior; avoid routine comments and premature unit-test scaffolding. Run existing relevant regression tests to detect breakage. Add a regression test earlier when it is needed to reproduce a defect or protect a risky boundary.
-4. Exercise integration behavior and the actual user journey. Obtain real user feedback for important user-facing work where practical; distinguish actual user testing from agent-only checks.
-5. Harden the code: remove prototype residue, simplify and consolidate, improve naming and structure, add focused unit tests for new logic and edge cases, and document only non-obvious reasons and invariants.
-6. Re-run regression, unit, integration, type, lint, build, and browser checks relevant to the change; inspect the final diff and complete proportionate manual/independent review. Then open a focused PR.
+The phase skills implement the user's preferred sequence while applying Poteto's engineering principles: experience first, throwaway prototypes for decisions, small verifiable units, subtraction before addition, clear data shapes, independent review, and proof against the real artifact. Use native host capabilities where available; do not require a specific harness, plugin, model provider, or proprietary API.
 
-Small fixes and low-risk maintenance use one direct implementation-and-verification pass. The staged sequence does not permit untested new behavior to merge: the final hardening and verification pass must cover the behavior being delivered.
-
-Agents should spend reasoning on exploration, diagnosis, design, and review, while the local terminal performs deterministic work. Run repository-native checks, generators, type checks, lint, tests, builds, browser automation, and artifact inspection locally first. Use GitHub Actions as a fallback for unavailable local environments, secrets, hosted-runner-specific checks, required OS matrices, or final remote status—not as the default development loop or a substitute for local verification. Keep output concise and evidence-based.
+Agents should spend reasoning on exploration, diagnosis, design, and review, while the local terminal performs deterministic work. Run repository-native generators, type checks, lint, tests, builds, browser automation, and artifact inspection locally first. Use GitHub Actions as a fallback for unavailable local environments, secrets, hosted-runner-specific checks, required OS matrices, or final remote status—not as the default development loop or a substitute for local verification. Keep output concise and evidence-based.
 
 ### Code exploration tools
 
