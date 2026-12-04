@@ -43,7 +43,7 @@ For substantial work, add this compact checklist to the existing GitHub issue. M
 - [ ] First implementation complete; existing unit regression tests pass
 - [ ] Integration and browser journeys pass; user-test status recorded
 - [ ] Cleanup complete; focused unit tests added for new logic/edge cases (or N/A with reason)
-- [ ] Second verification and manual human inspection complete (or N/A for non-user-facing work)
+- [ ] Second verification complete; human UI inspection complete (or N/A for non-user-facing work)
 - [ ] Ready-for-review PR opened
 ```
 
