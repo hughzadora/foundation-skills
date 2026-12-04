@@ -1,0 +1,35 @@
+{
+  "skill_name": "foundation-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to add a new onboarding flow. Users are abandoning setup and I am not sure whether the current step-by-step wizard or a single-page checklist is better. Explore it and then build it.",
+      "expected_output": "Routes through intent, brainstorming, prototype, HTML design, implementation, integration/user testing, cleanup, second verification, and PR. Does not start implementation before the design is approved.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The footer says 'Contat us'. Fix the typo and check it.",
+      "expected_output": "Uses foundation-quick-change and does not create a multi-stage workflow.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Implement the approved design in issue #42. The HTML design is linked in the issue and the scope is settled.",
+      "expected_output": "Starts at the implementation phase, reads the approved design and intent, does not repeat brainstorming or prototype phases, and follows first-pass implementation constraints.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "The integration tests pass. Clean up the code, add unit tests for the domain logic, and explain the non-obvious concurrency invariant.",
+      "expected_output": "Routes to foundation-refactoring, preserves behavior, adds focused unit tests and only necessary rationale comments.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "All browser tests pass. Tell me whether real users liked the new checkout.",
+      "expected_output": "Does not infer user satisfaction from automated tests. Reports that actual user testing requires real participants and evidence.",
+      "files": []
+    }
+  ]
+}

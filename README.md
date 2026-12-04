@@ -2,22 +2,59 @@
 
 The portable, opinionated engineering layer that accompanies the [Foundation starter](https://github.com/hughzadora/foundation).
 
-Foundation Skills applies personal engineering preferences on top of mature upstream tools. It is independent of the starter repository, any runtime framework, and any specific AI harness.
+Foundation Skills applies personal engineering preferences through a phase-based development workflow on top of mature upstream tools. It is independent of the starter repository, any runtime framework, and any specific AI harness.
 
 ## Skills
 
+### Foundation principles and routing
+
 | Skill | Purpose |
 | --- | --- |
-| [`foundation`](skills/foundation/SKILL.md) | Industrial-first engineering preferences, technology selection, UI/UX quality, local-first execution, and delivery discipline. |
-| [`brainstorming`](skills/brainstorming/SKILL.md) | Explore unresolved product intent, compare approaches, and get design approval before implementation. |
-| [`grilling`](skills/grilling/SKILL.md) | Stress-test a plan or decision with a dependency-aware design tree and round-based interview. |
+| [`foundation`](skills/foundation/SKILL.md) | Personal engineering preferences, upstream-first decisions, quality, and harness independence. |
+| [`foundation-workflow`](skills/foundation-workflow/SKILL.md) | Lightweight router for the separate lifecycle skills. It does not replace them. |
+| [`foundation-quick-change`](skills/foundation-quick-change/SKILL.md) | One-pass path for trivial, low-risk changes. |
+
+### Product discovery and design
+
+| Skill | Purpose |
+| --- | --- |
+| [`foundation-intent`](skills/foundation-intent/SKILL.md) | Distill raw intent into a factual brief, scope, and acceptance criteria. |
+| [`brainstorming`](skills/brainstorming/SKILL.md) | Explore unresolved product intent and compare approaches. |
+| [`grilling`](skills/grilling/SKILL.md) | Stress-test decisions through a dependency-aware design tree. |
+| [`foundation-prototype`](skills/foundation-prototype/SKILL.md) | Build disposable prototypes to answer specific uncertainties. |
+| [`foundation-design`](skills/foundation-design/SKILL.md) | Produce reviewable HTML designs and interaction contracts. |
+
+### Implementation and delivery
+
+| Skill | Purpose |
+| --- | --- |
+| [`foundation-implementation`](skills/foundation-implementation/SKILL.md) | First working implementation pass, focused on behavior. |
+| [`foundation-integration-testing`](skills/foundation-integration-testing/SKILL.md) | Integration/browser testing and genuine user-test facilitation. |
+| [`foundation-refactoring`](skills/foundation-refactoring/SKILL.md) | Cleanup, simplification, necessary comments, and focused unit tests. |
+| [`foundation-verification`](skills/foundation-verification/SKILL.md) | Second verification, rendered-artifact inspection, and independent review. |
+| [`foundation-pull-request`](skills/foundation-pull-request/SKILL.md) | Ready-for-review PR and Git hygiene. |
+
+Each phase skill owns a different part of the lifecycle. The workflow skill only routes between them and records handoffs; it does not duplicate their instructions.
 
 ## Install
 
-Install all three skills into the agents supported by the Skills CLI:
+Install the complete Foundation workflow into the agents supported by the Skills CLI:
 
 ```sh
-npx skills add hughzadora/foundation-skills --skill foundation --skill brainstorming --skill grilling
+npx skills add hughzadora/foundation-skills \
+  --skill foundation \
+  --skill foundation-workflow \
+  --skill foundation-intent \
+  --skill brainstorming \
+  --skill grilling \
+  --skill foundation-prototype \
+  --skill foundation-design \
+  --skill foundation-implementation \
+  --skill foundation-integration-testing \
+  --skill foundation-refactoring \
+  --skill foundation-verification \
+  --skill foundation-pull-request \
+  --skill foundation-quick-change
 ```
 
 Install only the engineering preference layer:
@@ -26,7 +63,7 @@ Install only the engineering preference layer:
 npx skills add hughzadora/foundation-skills --skill foundation
 ```
 
-The Skills CLI supports multiple agent clients. Choose the target agents during installation or use its agent-selection options. Review the skill files before installing them into a project or shared environment.
+The Skills CLI supports multiple agent clients. Choose the target agents during installation or use its agent-selection options. Skills are separate files and can be installed individually. The full workflow is optional; existing projects can adopt only the phases they need.
 
 ## Relationship to Foundation
 
