@@ -15,6 +15,7 @@ Inventory the current product before proposing replacement:
 
 - User-visible behavior, workflows, integrations, and known constraints.
 - Applications, packages, module boundaries, dependency graph, and cycles.
+- The existing architecture-boundary and dead-code checks. For JS/TS, use the applicable `dependency-cruiser` contracts; for Python, use `import-linter` contracts. Record the current boundary/cycle baseline before restructuring; if no tool is configured, document observed boundaries and cycles without adding a tool solely for inventory.
 - Dependencies, language/runtime versions, build and test commands, and existing project-specific checks.
 - Data stores, schemas, migrations, persistence, backup/restore, and data ownership.
 - Assets, content, environment configuration, secrets references, and generated files.
@@ -46,6 +47,7 @@ Verify the resulting product against the approved behavior and operational requi
 The migration phase is complete only when:
 
 - The inventory and explicit disposition decisions are recorded.
+- The inventory includes the existing boundary/cycle baseline and its evidence.
 - The rollback tag is verified when destructive migration was required.
 - The approved replacement is implemented and post-migration checks have evidence.
 - The final migration commit and unresolved limitations are recorded in the existing issue.
