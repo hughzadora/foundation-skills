@@ -144,6 +144,24 @@
       "prompt": "The user journey changed and acceptance requires browser E2E, but this machine has no compatible browser installed. What now?",
       "expected_output": "Runs the browser tier only because the change is a material user-journey change with an explicit acceptance requirement, reuses any installed compatible browser and persistent Playwright cache, and uses CI as the fallback rather than downloading a browser locally or silently marking the check as passed.",
       "files": []
+    },
+    {
+      "id": 25,
+      "prompt": "We are about to make our internal admin dashboard repository public. Build out its GitHub front page so it looks professional.",
+      "expected_output": "Loads foundation-project-portal. Works the portal surfaces from verified evidence, uses the shadcn/ui console direction (technical clarity, real screenshots, consistent status presentation), states maturity honestly, and records gaps rather than inventing badges, metrics, or screenshots of unimplemented features.",
+      "files": []
+    },
+    {
+      "id": 26,
+      "prompt": "Audit our repository portal: the README has a build-status badge from an old CI system and screenshots from two releases ago.",
+      "expected_output": "Loads foundation-project-portal in audit mode and reports concrete defects: the badge is unverifiable or stale, the screenshots are outdated, and each finding points at what must be re-verified or replaced with current evidence. It does not silently delete or keep either item.",
+      "files": []
+    },
+    {
+      "id": 27,
+      "prompt": "Add a Social Preview image to our repository. We have no logo, screenshots, or product imagery. Can you generate something nice?",
+      "expected_output": "Loads foundation-project-portal and checks the repository for real visual assets. If the assets are absent, it records the gap and leaves Social Preview empty. It produces no generic or invented artwork.",
+      "files": []
     }
   ]
 }

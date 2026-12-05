@@ -13,6 +13,8 @@ This skill routes work. It does not contain the detailed instructions for each p
 - **Substantial change:** new product behavior, meaningful UI/UX work, multiple modules, uncertain design, or work whose failure would materially affect users. Use the staged workflow below.
 - **Bug fix or maintenance:** use the smallest applicable path. A behavior-preserving refactor uses `foundation-refactoring`; a defect uses focused reproduction, correction, and `foundation-verification`. Do not force a new-feature lifecycle onto maintenance.
 
+For work to prepare or audit a public GitHub repository page, also load `foundation-project-portal`. It covers repository metadata, README, badges, screenshots, and Social Preview.
+
 If uncertain, choose the smaller process that still proves the outcome.
 
 ## Choose the project entry path
