@@ -54,6 +54,8 @@ For substantial work, add this compact checklist to the existing GitHub issue. M
 
 Do not create a second tracker, a workflow database, or mandatory documents for each checkbox. Link the actual issue, design HTML, test evidence, and PR.
 
+- **Versioning:** for versioned artifacts, consult `foundation-versioning` before final verification so the authoritative version and changelog change are part of the verified candidate and can be reviewed with the PR. Create an annotated version tag only after the accepted change is merged and the exact verified commit is known. This is not a required release process for trivial or unversioned changes.
+
 ## Poteto / pstack integration
 
 When the host has Poteto Mode/pstack, use its upstream playbooks for the matching work: Prototype for throwaway experiments, Feature for design ownership and implementation coordination, Refactoring for behavior-preserving cleanup, and Opening a PR for Git delivery. Use the relevant principle leaf skills rather than copying them into this repository. Do not modify pstack or require its Cursor-specific tools, Task model slugs, worker files, or control plugins. In other harnesses, the Foundation phase skills are the complete portable workflow.
