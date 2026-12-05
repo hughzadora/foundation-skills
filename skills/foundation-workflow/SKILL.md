@@ -50,7 +50,7 @@ For substantial work, add this compact checklist to the existing GitHub issue. M
 - [ ] First implementation complete; existing unit regression tests pass
 - [ ] Integration and browser journeys pass; user-test status recorded
 - [ ] Cleanup complete; focused unit tests added for new logic/edge cases (or N/A with reason)
-- [ ] Second verification complete; human UI inspection complete (or N/A for non-user-facing work)
+- [ ] Second verification complete at the full PR tier; browser tier run or N/A with reason; human UI inspection complete (or N/A for non-user-facing work)
 - [ ] Ready-for-review PR opened
 ```
 
@@ -68,6 +68,7 @@ Foundation's explicit user preferences take precedence where they differ from a 
 
 - Use the existing GitHub issue as the durable workflow record. For substantial GitHub work, load `foundation-project-operations` to establish the canonical issue and verify its linked branch before implementation.
 - Keep the phase checklist, approved decisions, links to temporary artifacts, verification evidence, and blockers in that issue. Do not create a second task database or a pile of mandatory documents.
+- Apply tiered verification: fast local checks while editing, affected-scope checks after a coherent change, the full PR tier before review, and the browser tier only for material UI/user-journey changes or explicit acceptance criteria. Record which tiers ran and which were skipped or not applicable; the `foundation` skill's `references/verification-tiers.md` defines the tiers, EditorConfig baseline, Lefthook and Commitlint setup, and browser rules.
 - When a change alters product behavior, data or API contracts, or architecture boundaries, load `foundation-documentation` and update the owning Markdown, embedded diagrams, and executable contracts in the same change. Judge this from the change itself, not from whether documentation was already edited.
 - Each phase starts from the prior phase's actual artifact and decision record, not a summary invented from memory.
 - A phase is complete only when its output exists and its exit condition is met. A successful command, generated checklist, skill invocation, or agent assertion alone is not evidence that a phase completed.

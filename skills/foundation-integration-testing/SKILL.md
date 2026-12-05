@@ -10,10 +10,10 @@ Verify that the implemented system works across real module boundaries and suppo
 ## Process
 
 1. Read the intent acceptance criteria and approved design. Build a concise set of user journeys from them.
-2. Add or update integration and browser tests that exercise public interfaces and observable behavior across the relevant modules. Prefer the project's existing test tools and test environment.
+2. Add or update integration and browser tests that exercise public interfaces and observable behavior across the relevant modules. Prefer the project's existing test tools and test environment. Run the affected-scope tier rather than the full suite.
 3. Exercise the built application or real integration surface, not only mocks or isolated helpers. Include the main success path and relevant invalid-input, failure, retry, and recovery paths.
 4. Use realistic data and workflows. Keep test fixtures isolated from production data and external customer systems.
-5. Where the change affects user experience, perform an agent-operated browser walkthrough as an engineering check. Do not call this real user testing.
+5. Where the change affects user experience, perform an agent-operated browser walkthrough as an engineering check. Reuse an installed compatible browser and the persistent Playwright cache; do not download a browser. Do not call this real user testing.
 6. Conduct user testing with actual representative users when available. Give them task-based scenarios without coaching them through the interface. Observe completion, confusion, errors, and recovery. Record what was observed, not what participants were presumed to think.
 7. If no representative users are available, say `user testing not run`, prepare a short task script, and continue safe work. An agent, screenshot, or the project owner alone is not automatically a representative user study.
 8. Fix integration defects that are clearly within the approved scope. If evidence reveals a material product/design change, return to `foundation-design` and obtain the necessary decision before changing the contract.
