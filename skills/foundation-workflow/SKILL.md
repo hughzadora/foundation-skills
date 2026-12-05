@@ -64,7 +64,7 @@ Foundation's explicit user preferences take precedence where they differ from a 
 
 ## Handoffs and continuity
 
-- Use the existing GitHub issue as the durable workflow record. If the work has no issue, create one for a substantial change before implementation.
+- Use the existing GitHub issue as the durable workflow record. For substantial GitHub work, load `foundation-project-operations` to establish the canonical issue and verify its linked branch before implementation.
 - Keep the phase checklist, approved decisions, links to temporary artifacts, verification evidence, and blockers in that issue. Do not create a second task database or a pile of mandatory documents.
 - Each phase starts from the prior phase's actual artifact and decision record, not a summary invented from memory.
 - A phase is complete only when its output exists and its exit condition is met. A successful command, generated checklist, skill invocation, or agent assertion alone is not evidence that a phase completed.
