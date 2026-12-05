@@ -15,6 +15,11 @@ This skill routes work. It does not contain the detailed instructions for each p
 
 If uncertain, choose the smaller process that still proves the outcome.
 
+## Choose the project entry path
+
+- **New project:** continue with the phase sequence below.
+- **Existing project migration:** inspect the existing issue and recorded migration evidence first. If migration is incomplete or its evidence is stale for the approved scope/candidate, load `foundation-migration`; otherwise resume the normal phase sequence from the first phase whose entry criteria are not already satisfied. Migration owns inventory, explicit Owner disposition, rollback protection, and migration verification. Do not duplicate migration instructions or repeat a completed migration with valid evidence.
+
 ## Phase sequence
 
 For substantial work, move through these distinct skills in order. Load one phase skill at a time. Keep each phase's detailed method in that skill, not duplicated here.
@@ -58,11 +63,15 @@ Foundation's explicit user preferences take precedence where they differ from a 
 ## Handoffs and continuity
 
 - Use the existing GitHub issue as the durable workflow record. If the work has no issue, create one for a substantial change before implementation.
-- Keep the phase checklist, approved decisions, links to temporary artifacts, verification evidence, and blockers in that issue. Do not create a second task database or a pile of mandatory documents.
+- Keep the phase checklist, approved decisions, links to temporary artifacts, verification evidence, blockers, and current phase in that issue. Do not create a second task database or a pile of mandatory documents.
 - Each phase starts from the prior phase's actual artifact and decision record, not a summary invented from memory.
-- A phase is complete only when its output exists and its exit condition is met. The next phase owns a fresh, narrow task brief pointing to those outputs.
-- Preserve the approved scope. A discovery that changes product behavior returns to the relevant decision phase; it does not get silently implemented.
-- Use the host's native Skill invocation when available. Otherwise read the exact phase `SKILL.md` and follow it. Never assume a skill ran merely because its name appears in this router.
+- A phase is complete only when its output exists and its exit condition is met. A successful command, generated checklist, skill invocation, or agent assertion alone is not evidence that a phase completed.
+- Before entering a phase, check the issue's current phase, completed outputs, candidate commit, and blockers. If a phase is already complete for the same approved scope and candidate, do not rerun it. If the scope or candidate changed, determine which prior evidence is stale and rerun only affected phases.
+- After a phase meets its exit criteria, first record that phase's actual artifact, candidate revision, evidence, and the next applicable phase as `handoff pending` in the issue. Then, in the same active agent session, invoke that next Skill using the host's native Skill mechanism and pass those concrete handoff details. Record the invocation as started only after it actually occurs. This ordering allows a resumed session to distinguish completed work from an unstarted handoff.
+- Stop automatic progression at Owner approval of material decisions, actual participant user testing, or required human inspection. Request the specific human action and record it as pending; never fabricate approval or validation. After evidence of that action is recorded, resume from the first incomplete phase without rerunning completed work.
+- Do not start another writer for the same issue and branch while a phase is active. The issue records ownership and status, but it is not a concurrency lock; if another writer or conflicting candidate is detected, pause and reconcile before making changes.
+- A handoff may not loop back to an already completed phase unless new evidence invalidates its output. If a phase cannot progress, record the blocker and next required action, then stop. Do not repeat a no-progress phase invocation.
+- Use the host's native Skill invocation when available. Otherwise read the exact phase `SKILL.md` and follow it. If the host cannot invoke the next Skill in-session, report that automatic invocation is unavailable, name the next Skill and its inputs, and stop at the boundary. If there is no native invocation but the exact Skill file can be read, continue its instructions in-session and record that it was loaded directly rather than claiming native invocation. Never claim an invocation or completion that did not occur.
 
 ## Small-project escape hatch
 
