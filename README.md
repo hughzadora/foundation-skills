@@ -26,6 +26,7 @@ Foundation Skills applies personal engineering preferences through a phase-based
 | [`foundation-intent`](skills/foundation-intent/SKILL.md) | Distill raw intent into a factual brief, scope, and acceptance criteria. |
 | [`brainstorming`](skills/brainstorming/SKILL.md) | Explore unresolved product intent and compare approaches. |
 | [`grilling`](skills/grilling/SKILL.md) | Stress-test decisions through a dependency-aware design tree. |
+| [`foundation-blueprint`](skills/foundation-blueprint/SKILL.md) | Produce the Owner-approved, diagram-first product Markdown before prototype and design. |
 | [`foundation-prototype`](skills/foundation-prototype/SKILL.md) | Build disposable prototypes to answer specific uncertainties. |
 | [`foundation-design`](skills/foundation-design/SKILL.md) | Produce reviewable HTML designs and interaction contracts. |
 
@@ -56,6 +57,7 @@ npx skills add hughzadora/foundation-skills \
   --skill foundation-intent \
   --skill brainstorming \
   --skill grilling \
+  --skill foundation-blueprint \
   --skill foundation-prototype \
   --skill foundation-design \
   --skill foundation-implementation \

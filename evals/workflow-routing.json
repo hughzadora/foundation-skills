@@ -96,6 +96,36 @@
       "prompt": "The approved API contract changed and the existing architecture document and its Mermaid diagram are now outdated. Update the docs and finish the change.",
       "expected_output": "Loads foundation-documentation, updates the authoritative Markdown and embedded Mermaid in the same change, validates frontmatter and regenerates or verifies docs/index.md, and supersedes the replaced decision with preserved history instead of creating a second diagram tree or silently overwriting the old document.",
       "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "We have approved the intent and the key decisions for a new subscription console. Before prototyping or building any screens, show me the product structure so I can confirm it.",
+      "expected_output": "Routes to foundation-blueprint before prototype or design. Produces one diagram-first product Markdown using the foundation-documentation conventions, embeds only the needed Mermaid views (product map, main journey, key states, system context) in that document, lists short decisions/unknowns/owner approval points, and waits for the Owner to approve or correct the structure instead of inventing behavior or starting screens.",
+      "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "The Owner approved the blueprint and asked for the checkout screens. They are marketing pages with a pricing table and a signup form.",
+      "expected_output": "Routes to foundation-design with the approved blueprint as input. Uses the Stripe/Apple product-marketing visual direction, keeps shadcn/ui with Base UI and the shared tokens, and produces a rendered HTML artifact with the relevant states rather than prose only.",
+      "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "Design the admin console for our billing team: tables of invoices, filters, and bulk actions.",
+      "expected_output": "Routes to foundation-design. Uses the shadcn/ui console/dashboard visual direction with dense but readable tables, forms, neutral surfaces, semantic state colors, and keyboard-first interaction, and does not add UI SDK or replace Base UI without a demonstrated gap.",
+      "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "Explore this existing repository and sketch the product blueprint. I have ast-grep installed; use it if it helps.",
+      "expected_output": "Uses ast-grep-outline first for structure and ast-grep for relevant symbols only as reconnaissance, combines them with docs/manifests, and keeps the blueprint in product/domain terms. It does not present a syntax tree or file listing as the product map, and does not create a separate diagrams tree.",
+      "files": []
+    },
+    {
+      "id": 21,
+      "prompt": "This host does not have ast-grep installed. Build the product blueprint for an existing project anyway.",
+      "expected_output": "Reports that ast-grep and ast-grep-outline are unavailable rather than pretending they ran, falls back to repository documentation and text search, and still produces the diagram-first product Markdown with the Owner approval gate.",
+      "files": []
     }
   ]
 }
