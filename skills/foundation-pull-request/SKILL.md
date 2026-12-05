@@ -23,6 +23,7 @@ Keep it concise and evidence-based, using the following sections where relevant:
 - **What changed:** summarize the production behavior and key design decisions.
 - **Scope:** identify included and excluded work.
 - **Tradeoffs:** record material choices and rejected alternatives.
+- **Versioning:** when the artifact is versioned, link the reviewed version/changelog change and state the proposed SemVer bump; do not create the version tag before merge and exact target verification.
 - **Blast Radius:** affected applications, packages, data, and integrations.
 - **Verification:** exact checks, browser journeys, user-test status, and review limitations.
 
