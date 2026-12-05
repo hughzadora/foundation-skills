@@ -11,7 +11,7 @@ Open a PR that allows another engineer or agent to understand and verify the cha
 
 1. Read the GitHub issue, approved intent/blueprint/design, prototype decision, implementation head, testing results, and verification report.
 2. Confirm the final branch contains only the intended task. Inspect staged and unstaged changes. Preserve unrelated work.
-3. Confirm the exact candidate head has passed `foundation-verification` at the full PR tier. If code changes after verification, rerun affected checks before opening the PR.
+3. Confirm the exact candidate head has passed the pre-PR gates in `foundation-verification` at the tier selected for the issue's actual hierarchy, scope, impact, acceptance criteria, and branch rules. Record required checks triggered only by a PR as pending and confirm they pass before merge. Do not require the full PR tier for every issue. If relevant changes occur after verification, rerun the invalidated checks for the new head.
 4. Use a focused conventional title: `type(scope): subject`.
 5. Do not create a draft PR unless the user or repository workflow explicitly requires one. Default to ready for review.
 
@@ -25,7 +25,7 @@ Keep it concise and evidence-based, using the following sections where relevant:
 - **Tradeoffs:** record material choices and rejected alternatives.
 - **Versioning:** when the requested delivery includes a version or release decision for a versioned artifact, link the reviewed version/changelog change and state the proposed SemVer bump; do not create the version tag before merge and exact target verification. If no such decision is part of the requested delivery, state versioning is N/A with the reason when relevant.
 - **Blast Radius:** affected applications, packages, data, and integrations.
-- **Verification:** exact tiers and checks, browser journeys and their trigger, user-test status, and review limitations. Name any check skipped or not applicable.
+- **Verification:** exact checks run or reused and the candidate evidence revision, browser journeys and their trigger, user-test status, and review limitations. Name checks skipped or not applicable. State the issue's scope and why the selected verification covers it; do not describe an unrun full suite as required or passed.
 
 Link the approved design and temporary prototype only when they help reviewers. Do not copy long reports into the PR body.
 
