@@ -66,6 +66,12 @@
       "prompt": "The next Skill is unavailable in this host. Continue the workflow.",
       "expected_output": "Reports that in-session automatic invocation is unavailable, names the next Skill and the concrete issue/artifact inputs needed, and stops honestly at the handoff boundary without claiming it ran.",
       "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "The integration-testing Skill recorded 'user testing not run' because no representative participants are available. Continue safe work to cleanup.",
+      "expected_output": "Accepts the explicit unavailable-participant status from foundation-integration-testing, does not claim user testing passed, does not wait for unavailable participants, and hands off to foundation-refactoring if other exit criteria pass.",
+      "files": []
     }
   ]
 }
