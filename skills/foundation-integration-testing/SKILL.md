@@ -20,4 +20,4 @@ Verify that the implemented system works across real module boundaries and suppo
 
 ## Exit criteria
 
-The main integration and browser journeys pass, material failure paths have been exercised, and user-testing status is explicit: completed with evidence, not available, or not applicable. Hand off findings and test results to `foundation-refactoring`.
+The main integration journeys pass, browser journeys pass or are not applicable with a reason (material UI/user-journey change or an explicit acceptance requirement), material failure paths have been exercised, and user-testing status is explicit: completed with evidence, not available, or not applicable. Hand off findings and test results to `foundation-refactoring`.

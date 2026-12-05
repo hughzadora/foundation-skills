@@ -48,7 +48,7 @@ For substantial work, add this compact checklist to the existing GitHub issue. M
 - [ ] Rapid prototype evaluated (or N/A with reason)
 - [ ] HTML design reviewed and approved (or N/A with reason)
 - [ ] First implementation complete; existing unit regression tests pass
-- [ ] Integration and browser journeys pass; user-test status recorded
+- [ ] Integration journeys pass; browser tier run or N/A with reason; user-test status recorded
 - [ ] Cleanup complete; focused unit tests added for new logic/edge cases (or N/A with reason)
 - [ ] Second verification complete at the full PR tier; browser tier run or N/A with reason; human UI inspection complete (or N/A for non-user-facing work)
 - [ ] Ready-for-review PR opened

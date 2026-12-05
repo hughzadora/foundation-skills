@@ -112,7 +112,7 @@ A working starter must demonstrate its claims before being used as the default f
 Verification is tiered so routine work does not pay the full-suite cost; see [verification-tiers.md](verification-tiers.md) for the tiers, EditorConfig baseline, Lefthook and Commitlint configuration, and browser rules. Keep the following invariants regardless of tier:
 
 - Default fast verification must not require a browser. Browser E2E runs only for material UI/user-journey changes or explicit acceptance criteria, reuses an installed compatible browser and the persistent Playwright cache, and never downloads a browser during ordinary checks.
-- Tiering narrows scope; it never weakens type, unit, architecture, or dead-code checks. Do not replace a scoped check with a weaker one to save time.
+- Tiering narrows scope; it never weakens type, unit, architecture, dead-code, security, or accessibility checks. Do not replace a scoped check with a weaker one to save time.
 - Report which tiers ran and which were skipped or not applicable. Unreported is not passing, and a skipped browser check is disclosed as skipped.
 - Use CI as the fallback for a materially required check the local host cannot run, not as the primary development loop.
 

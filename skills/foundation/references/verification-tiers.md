@@ -9,7 +9,7 @@ Run the cheapest check that can catch a defect at the point where the defect can
 | 0. Editor and commit hygiene | Every save and commit | EditorConfig normalization; staged-only format and lint; Conventional Commit message check | Seconds |
 | 1. Fast local | While editing | Formatter check, lint, type check, and unit tests for the affected files, package, or workspace | Seconds to a minute |
 | 2. Affected scope | After a coherent change | Architecture and dead-code checks, documentation validation, and the affected workspace's build and integration tests | Minutes |
-| 3. Full PR | Before opening or updating a PR | Whole-repository format, lint, type check, unit and integration tests, architecture, dead code, documentation, and production build | Minutes |
+| 3. Full PR | Before opening or updating a PR | Whole-repository format, lint, type check, unit and integration tests, architecture, dead code, documentation, security, and production build; accessibility checks when the change is user-facing | Minutes |
 | 4. UI and browser | Material UI or user-journey change, or an explicit acceptance requirement | Playwright against the production build, covering the main journey and relevant failure/recovery paths | Minutes |
 
 Rules:
@@ -30,7 +30,7 @@ Use EditorConfig for the properties every editor and tool must agree on, indepen
 
 Use Lefthook (or the repository's native hook manager) and Commitlint for Conventional Commits. Do not hand-roll hook scripts when a maintained hook manager is available.
 
-- **pre-commit:** operate on the staged file list only. Format staged files and re-stage the formatter's changes through the hook manager's supported mechanism, then lint only those files. Do not run whole-repository lint, tests, or a build on every commit.
+- **pre-commit:** operate on the staged file list only. Format staged files and re-stage the formatter's changes through the hook manager's supported mechanism, then lint only those files. Guard the partial-staging case: when a file has both staged and unstaged hunks, format the staged content only (or warn and skip the file) so a whole-file re-stage cannot commit unstaged work. Do not run whole-repository lint, tests, or a build on every commit.
 - **commit-msg:** run Commitlint against the message file. This validates the message format without a full lint or test run.
 - **pre-push:** add only focused, fast checks that catch what pre-commit cannot, such as a type check or the unit tests for affected workspaces. Do not make it a second full PR suite.
 
