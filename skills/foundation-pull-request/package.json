@@ -1,0 +1,7 @@
+{
+  "name": "@foundation-skills/foundation-pull-request",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/foundation-pull-request/SKILL.md"
+  }
+}

@@ -4,6 +4,8 @@ The portable, opinionated engineering layer that accompanies the [Foundation sta
 
 Foundation Skills applies personal engineering preferences through a phase-based development workflow on top of mature upstream tools. It is independent of the starter repository, any runtime framework, and any specific AI harness.
 
+Principles, frameworks, and tools used by this repository are listed in the [catalog](docs/catalog.md).
+
 ## Skills
 
 ### Foundation principles and routing

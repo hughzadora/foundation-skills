@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "upstream-first",
+      "name": "Upstream-first engineering",
+      "type": "principle",
+      "purpose": "Prefer mature upstream frameworks, tools, and native conventions over custom infrastructure.",
+      "url": "https://github.com/hughzadora/foundation-skills",
+      "status": "adopted",
+      "usedIn": ["skills/foundation/SKILL.md"]
+    },
+    {
+      "id": "turborepo",
+      "name": "Turborepo",
+      "type": "framework",
+      "purpose": "Schedule affected validation tasks across Skill workspace packages.",
+      "url": "https://github.com/vercel/turborepo",
+      "status": "adopted",
+      "usedIn": ["turbo.json", "skills/*/package.json"]
+    },
+    {
+      "id": "claude-code-plugin",
+      "name": "Claude Code plugins",
+      "type": "tool",
+      "purpose": "Install and distribute the complete Skill set through a native plugin marketplace.",
+      "url": "https://code.claude.com/docs/en/plugins/marketplaces",
+      "status": "adopted",
+      "usedIn": [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]
+    },
+    {
+      "id": "codex-plugin",
+      "name": "Codex plugins",
+      "type": "tool",
+      "purpose": "Install and distribute the complete Skill set through a native plugin marketplace.",
+      "url": "https://developers.openai.com/codex/plugins/build",
+      "status": "adopted",
+      "usedIn": [".agents/plugins/marketplace.json", "plugin.json"]
+    },
+    {
+      "id": "omp-marketplace",
+      "name": "Oh My Pi marketplace",
+      "type": "tool",
+      "purpose": "Distribute the complete Skill set using the Claude marketplace-compatible plugin catalog.",
+      "url": "https://omp.sh/docs/marketplace",
+      "status": "adopted",
+      "usedIn": [".claude-plugin/marketplace.json"]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
       "customType": "regex",
       "managerFilePatterns": ["/upstream\\.json$/"],
       "matchStrings": [
-        "\\{\\\"repo\\\":\\\"(?<depName>obra/superpowers|mattpocock/skills)\\\",\\\"path\\\":\\\"[^\\\"]+\\\",\\\"ref\\\":\\\"main\\\",\\\"sha\\\":\\\"(?<currentDigest>[a-f0-9]{40})\\\""
+        "\\{\\\"repo\\\":\\\"(?<depName>obra/superpowers|mattpocock/skills|anthropics/claude-code|openai/codex|can1357/oh-my-pi|rvben/rumdl|crate-ci/typos|vercel/turborepo)\\\",\\\"path\\\":\\\"[^\\\"]+\\\",\\\"ref\\\":\\\"main\\\",\\\"sha\\\":\\\"(?<currentDigest>[a-f0-9]{40})\\\""
       ],
       "packageNameTemplate": "https://github.com/{{{depName}}}",
       "datasourceTemplate": "git-refs"

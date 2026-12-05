@@ -6,8 +6,65 @@
       "name": "foundation-skills",
       "devDependencies": {
         "@biomejs/biome": "2.4.2",
-        "turbo": "2.9.4",
+        "turbo": "2.11.13",
       },
+    },
+    "skills/brainstorming": {
+      "name": "@foundation-skills/brainstorming",
+    },
+    "skills/foundation": {
+      "name": "@foundation-skills/foundation",
+    },
+    "skills/foundation-blueprint": {
+      "name": "@foundation-skills/foundation-blueprint",
+    },
+    "skills/foundation-design": {
+      "name": "@foundation-skills/foundation-design",
+    },
+    "skills/foundation-documentation": {
+      "name": "@foundation-skills/foundation-documentation",
+    },
+    "skills/foundation-implementation": {
+      "name": "@foundation-skills/foundation-implementation",
+    },
+    "skills/foundation-integration-testing": {
+      "name": "@foundation-skills/foundation-integration-testing",
+    },
+    "skills/foundation-intent": {
+      "name": "@foundation-skills/foundation-intent",
+    },
+    "skills/foundation-migration": {
+      "name": "@foundation-skills/foundation-migration",
+    },
+    "skills/foundation-project-operations": {
+      "name": "@foundation-skills/foundation-project-operations",
+    },
+    "skills/foundation-project-portal": {
+      "name": "@foundation-skills/foundation-project-portal",
+    },
+    "skills/foundation-prototype": {
+      "name": "@foundation-skills/foundation-prototype",
+    },
+    "skills/foundation-pull-request": {
+      "name": "@foundation-skills/foundation-pull-request",
+    },
+    "skills/foundation-quick-change": {
+      "name": "@foundation-skills/foundation-quick-change",
+    },
+    "skills/foundation-refactoring": {
+      "name": "@foundation-skills/foundation-refactoring",
+    },
+    "skills/foundation-verification": {
+      "name": "@foundation-skills/foundation-verification",
+    },
+    "skills/foundation-versioning": {
+      "name": "@foundation-skills/foundation-versioning",
+    },
+    "skills/foundation-workflow": {
+      "name": "@foundation-skills/foundation-workflow",
+    },
+    "skills/grilling": {
+      "name": "@foundation-skills/grilling",
     },
   },
   "packages": {
@@ -29,18 +86,56 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.4.2", "", { "os": "win32", "cpu": "x64" }, "sha512-9ma7C4g8Sq3cBlRJD2yrsHXB1mnnEBdpy7PhvFrylQWQb4PoyCmPucdX7frvsSBQuFtIiKCrolPl/8tCZrKvgQ=="],
 
-    "@turbo/darwin-64": ["@turbo/darwin-64@2.9.4", "", { "os": "darwin", "cpu": "x64" }, "sha512-ZSlPqJ5Vqg/wgVw8P3AOVCIosnbBilOxLq7TMz3MN/9U46DUYfdG2jtfevNDufyxyrg98pcPs/GBgDRaaids6g=="],
+    "@foundation-skills/brainstorming": ["@foundation-skills/brainstorming@workspace:skills/brainstorming"],
 
-    "@turbo/darwin-arm64": ["@turbo/darwin-arm64@2.9.4", "", { "os": "darwin", "cpu": "arm64" }, "sha512-9cjTWe4OiNlFMSRggPNh+TJlRs7MS5FWrHc96MOzft5vESWjjpvaadYPv5ykDW7b45mVHOF2U/W+48LoX9USWw=="],
+    "@foundation-skills/foundation": ["@foundation-skills/foundation@workspace:skills/foundation"],
 
-    "@turbo/linux-64": ["@turbo/linux-64@2.9.4", "", { "os": "linux", "cpu": "x64" }, "sha512-Cl1GjxqBXQ+r9KKowmXG+lhD1gclLp48/SE7NxL//66iaMytRw0uiphWGOkccD92iPiRjHLRUaA9lOTtgr5OCA=="],
+    "@foundation-skills/foundation-blueprint": ["@foundation-skills/foundation-blueprint@workspace:skills/foundation-blueprint"],
 
-    "@turbo/linux-arm64": ["@turbo/linux-arm64@2.9.4", "", { "os": "linux", "cpu": "arm64" }, "sha512-j2hPAKVmGNN2EsKigEWD+43y9m7zaPhNAs6ptsyfq0u7evHHBAXAwOfv86OEMg/gvC+pwGip0i1CIm1bR1vYug=="],
+    "@foundation-skills/foundation-design": ["@foundation-skills/foundation-design@workspace:skills/foundation-design"],
 
-    "@turbo/windows-64": ["@turbo/windows-64@2.9.4", "", { "os": "win32", "cpu": "x64" }, "sha512-1jWPjCe9ZRmsDTXE7uzqfySNQspnUx0g6caqvwps+k/sc+fm9hC/4zRQKlXZLbVmP3Xxp601Ju71boegHdnYGw=="],
+    "@foundation-skills/foundation-documentation": ["@foundation-skills/foundation-documentation@workspace:skills/foundation-documentation"],
 
-    "@turbo/windows-arm64": ["@turbo/windows-arm64@2.9.4", "", { "os": "win32", "cpu": "arm64" }, "sha512-dlko15TQVu/BFYmIY018Y3covWMRQlUgAkD+OOk+Rokcfj6VY02Vv4mCfT/Zns6B4q8jGbOd6IZhnCFYsE8Viw=="],
+    "@foundation-skills/foundation-implementation": ["@foundation-skills/foundation-implementation@workspace:skills/foundation-implementation"],
 
-    "turbo": ["turbo@2.9.4", "", { "optionalDependencies": { "@turbo/darwin-64": "2.9.4", "@turbo/darwin-arm64": "2.9.4", "@turbo/linux-64": "2.9.4", "@turbo/linux-arm64": "2.9.4", "@turbo/windows-64": "2.9.4", "@turbo/windows-arm64": "2.9.4" }, "bin": { "turbo": "bin/turbo" } }, "sha512-wZ/kMcZCuK5oEp7sXSSo/5fzKjP9I2EhoiarZjyCm2Ixk0WxFrC/h0gF3686eHHINoFQOOSWgB/pGfvkR8rkgQ=="],
+    "@foundation-skills/foundation-integration-testing": ["@foundation-skills/foundation-integration-testing@workspace:skills/foundation-integration-testing"],
+
+    "@foundation-skills/foundation-intent": ["@foundation-skills/foundation-intent@workspace:skills/foundation-intent"],
+
+    "@foundation-skills/foundation-migration": ["@foundation-skills/foundation-migration@workspace:skills/foundation-migration"],
+
+    "@foundation-skills/foundation-project-operations": ["@foundation-skills/foundation-project-operations@workspace:skills/foundation-project-operations"],
+
+    "@foundation-skills/foundation-project-portal": ["@foundation-skills/foundation-project-portal@workspace:skills/foundation-project-portal"],
+
+    "@foundation-skills/foundation-prototype": ["@foundation-skills/foundation-prototype@workspace:skills/foundation-prototype"],
+
+    "@foundation-skills/foundation-pull-request": ["@foundation-skills/foundation-pull-request@workspace:skills/foundation-pull-request"],
+
+    "@foundation-skills/foundation-quick-change": ["@foundation-skills/foundation-quick-change@workspace:skills/foundation-quick-change"],
+
+    "@foundation-skills/foundation-refactoring": ["@foundation-skills/foundation-refactoring@workspace:skills/foundation-refactoring"],
+
+    "@foundation-skills/foundation-verification": ["@foundation-skills/foundation-verification@workspace:skills/foundation-verification"],
+
+    "@foundation-skills/foundation-versioning": ["@foundation-skills/foundation-versioning@workspace:skills/foundation-versioning"],
+
+    "@foundation-skills/foundation-workflow": ["@foundation-skills/foundation-workflow@workspace:skills/foundation-workflow"],
+
+    "@foundation-skills/grilling": ["@foundation-skills/grilling@workspace:skills/grilling"],
+
+    "@turbo/darwin-64": ["@turbo/darwin-64@2.11.13", "", { "os": "darwin", "cpu": "x64" }, "sha512-5IT29i4j55E5O66+la7L8Y46ut7dFaNZqrgUIYYNtcpMt9Ql7aYnSQb/6tZ+prE2AfX1RBCAtRJE41txS2rG3w=="],
+
+    "@turbo/darwin-arm64": ["@turbo/darwin-arm64@2.11.13", "", { "os": "darwin", "cpu": "arm64" }, "sha512-YFJPayVNlhSPRIZSeERiZYGKKqPs6N6qGhim8J3GtBdv5ZjUNF1ixfnAAyCVTqFEnMSkn1W7F0Y07kca8EjWsg=="],
+
+    "@turbo/linux-64": ["@turbo/linux-64@2.11.13", "", { "os": [ "linux", "android", ], "cpu": "x64" }, "sha512-R5RIQflV4ffBDNuUwjmtmzIr6Y2UeyeeHTtultYF7cnFn3tG1RZ4GRBlpjUhHB6JxuR7l1B450hlbzdtlD3ghg=="],
+
+    "@turbo/linux-arm64": ["@turbo/linux-arm64@2.11.13", "", { "os": [ "linux", "android", ], "cpu": "arm64" }, "sha512-AwV8pVO/cH/lwx1B7SGfzUA/3e6vmPaygFp9NOSRESs6t3Wr63zrBuXlluDogAOIxIMlHDB2ZbBueDsBnQxh2Q=="],
+
+    "@turbo/windows-64": ["@turbo/windows-64@2.11.13", "", { "os": "win32", "cpu": "x64" }, "sha512-PGXYTaFaN3FZloe4RffNGJmfB+TIWlqQgKK1PVyKwPN+PUzxGa+byxHBWFHredMaVbnUc6L/F6/QR4iHyM/wug=="],
+
+    "@turbo/windows-arm64": ["@turbo/windows-arm64@2.11.13", "", { "os": "win32", "cpu": "arm64" }, "sha512-YdRHWstBUHWt/eChOEM4f9LT0dPiWK5SNgtV77bLCr3JNke9M5E7metqelNYj+tXe36dH0BZrk2CMnFlWqHKng=="],
+
+    "turbo": ["turbo@2.11.13", "", { "optionalDependencies": { "@turbo/darwin-64": "2.11.13", "@turbo/darwin-arm64": "2.11.13", "@turbo/linux-64": "2.11.13", "@turbo/linux-arm64": "2.11.13", "@turbo/windows-64": "2.11.13", "@turbo/windows-arm64": "2.11.13" }, "bin": { "turbo": "bin/turbo" } }, "sha512-2EZ8StW6tqaj71HGF60oUOmJrPQHidmZ5dcwv2VORofya9JthVrfZhxbzRMx/QxjPwYi754i2h5RFsZSDzpnaQ=="],
   }
 }

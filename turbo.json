@@ -5,11 +5,26 @@
       "dependsOn": ["^lint"],
       "outputs": []
     },
+    "lint:markdown:all": {
+      "outputs": []
+    },
+    "lint:typos": {
+      "outputs": []
+    },
     "check:json": {
       "outputs": []
     },
+    "check:catalog": {
+      "outputs": []
+    },
+    "catalog:check": {
+      "outputs": []
+    },
+    "upstream:check": {
+      "outputs": []
+    },
     "verify": {
-      "dependsOn": ["check:json", "lint"],
+      "dependsOn": ["catalog:check", "check:json", "lint"],
       "outputs": []
     }
   }

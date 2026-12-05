@@ -1,0 +1,7 @@
+{
+  "name": "@foundation-skills/brainstorming",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/brainstorming/SKILL.md"
+  }
+}
