@@ -82,7 +82,7 @@
     {
       "id": 14,
       "prompt": "Implement the approved substantial change in GitHub issue #42. A local branch named for the issue exists but I cannot tell whether GitHub links it.",
-      "expected_output": "Loads foundation-project-operations and verifies the canonical issue metadata and linked branch with Git and gh. Does not treat the branch name as evidence, start a competing writer, use GitHub Projects, or begin substantial implementation before the native link is verified.",
+      "expected_output": "Loads foundation-project-operations and verifies the canonical issue metadata and linked branch with Git and gh. Checks the native Issue Type, Issue Field values, and relationships rather than labels, and does not treat the branch name as evidence, start a competing writer, use GitHub Projects, or begin substantial implementation before the native link is verified.",
       "files": []
     }
   ]

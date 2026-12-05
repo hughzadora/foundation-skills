@@ -1,16 +1,16 @@
 ---
 name: foundation-project-operations
-description: Manage Foundation delivery through GitHub Issues, linked branches, commits, PRs, and checks using Git and the GitHub CLI. Use before substantial GitHub work and to verify delivery and cleanup after a merge.
+description: Manage Foundation delivery through GitHub Issues with native Issue Type, Issue Fields, relationships, linked branches, commits, PRs, and checks using Git and the GitHub CLI. Use before substantial GitHub work and to verify delivery and cleanup after a merge.
 ---
 
 # GitHub project operations
 
-Use the GitHub Issue as the task record. Labels identify type and area, optional priority labels follow repository conventions, and milestones group issues without tracking their individual status. Do not use GitHub Projects (classic or V2), a second tracker, a browser, or a desktop application for routine operations. Use Git and `gh`; do not request Projects access.
+Use the GitHub Issue as the task record. Express its type, priority, and workstream through GitHub's native issue metadata — Issue Type and repository Issue Fields — not through labels. Record relationships as native sub-issue and blocked-by/blocking links, and record active work as a linked branch (the issue's Development section), not as a branch name in a comment. Labels are auxiliary classification only (for example area or scope); they never substitute for type, fields, or relationships. Milestones group issues without tracking their individual status. Do not use GitHub Projects (classic or V2), a second tracker, a browser, or a desktop application for routine operations. Use Git and `gh`; do not request Projects access.
 
 ## Establish the issue and branch
 
 1. Confirm the repository, target base, current branch, worktrees, and working-tree status. Inspect the issue, open or merged PRs, and existing issue-linked branches before creating anything. Resume recorded work rather than duplicating it. Do not write to a branch or worktree another writer owns; the issue is a record, not a lock.
-2. Reuse or create the canonical issue with a searchable title, bounded scope, and observable acceptance criteria. Use `gh issue list`, `gh label list`, `gh issue create`, and `gh issue edit`. Apply the repository's existing type and area labels, priority if used, and milestone if applicable. Verify the resulting metadata with `gh issue view "$issue" -R "$repo" --json url,title,state,labels,milestone`. If a release or a paired repository has its own issue, cross-link it without treating it as the canonical issue for this change.
+2. Reuse or create the canonical issue with a searchable title, bounded scope, and observable acceptance criteria. Use `gh issue list`, `gh issue create`, and `gh issue edit`. Apply native metadata when creating or editing: `--type` for the Issue Type, `--milestone` for the milestone, and `--parent`/`--add-sub-issue` plus `--add-blocked-by`/`--add-blocking` for relationships. Set repository Issue Fields (for example priority and workstream) with the GraphQL `setIssueFieldValue` mutation described below; labels are auxiliary only. If a release or a paired repository has its own issue, cross-link it and record the native relationship instead of treating it as the canonical issue for this change.
 3. Verify the branch is linked before starting substantial implementation. From a clean checkout of the task repository, use the native commands below. Reuse a suitable existing branch shown by `--list`; if the host, permissions, or remote state prevents verifying the link, report the blocker instead of substituting a branch name or a comment for a GitHub relationship.
 
 ```sh
@@ -21,6 +21,48 @@ gh issue develop "$issue" -R "$repo" --list
 git status --short --branch
 ```
 
+### Native metadata and relationships
+
+Read the repository's available Issue Types and Issue Fields before writing, because IDs are repository-scoped and can change. Never assume an option ID from another repository or an earlier session.
+
+```sh
+gh api graphql -f query='query($owner:String!,$name:String!){
+  repository(owner:$owner,name:$name){
+    issueTypes(first:20){nodes{id name isEnabled}}
+    issueFields(first:20){nodes{__typename ... on IssueFieldSingleSelect{id name options{id name}}}}
+  }
+}' -f owner="${repo%/*}" -f name="${repo#*/}"
+```
+
+Set the type and single-select fields. Use the IDs returned by the read above; `setIssueFieldValue` takes one entry per field.
+
+```sh
+gh api graphql -f query='mutation($i:ID!,$t:ID!,$f:ID!,$o:ID!){
+  updateIssueIssueType(input:{issueId:$i,issueTypeId:$t}){issue{number issueType{name}}}
+  setIssueFieldValue(input:{issueId:$i,issueFields:[{fieldId:$f,singleSelectOptionId:$o}]}){issue{number}}
+}' -f i="$issue_node_id" -f t="$issue_type_id" -f f="$field_id" -f o="$option_id"
+```
+
+Prefer the high-level CLI for relationships where it supports them (`--parent`, `--add-sub-issue`, `--add-blocked-by`, `--add-blocking`, with `--remove-*` to correct mistakes). Use the GraphQL mutations `addSubIssue` and `addBlockedBy` only when the CLI cannot express the link, for example across repositories. Sub-issues are same-repository only; blocked-by/blocking may cross repositories.
+
+Verify by reading the native metadata back, not by reading labels:
+
+```sh
+gh issue view "$issue" -R "$repo" --json number,url,title,state,issueType,labels,milestone
+gh api graphql -f query='query($o:String!,$r:String!,$n:Int!){
+  repository(owner:$o,name:$r){issue(number:$n){
+    number issueType{name}
+    issueFieldValues(first:10){nodes{__typename ... on IssueFieldSingleSelectValue{field{... on IssueFieldSingleSelect{name}} name}}}
+    parent{number} subIssues(first:10){nodes{number}}
+    blockedBy(first:10){nodes{number repository{nameWithOwner}}}
+    blocking(first:10){nodes{number repository{nameWithOwner}}}
+    linkedBranches(first:10){nodes{ref{name}}}
+  }}
+}' -f o="${repo%/*}" -f r="${repo#*/}" -F n="$issue"
+```
+
+An empty `issueType`, missing Issue Field values, or empty relationships are gaps to fix, not acceptable defaults.
+
 ### Metadata fallback
 
 For repository metadata without a suitable high-level command, use the documented GitHub API via `gh api`. For example, inspect existing milestones or set repository issue metadata only when authorized to make that change. The milestone field takes the repository-local **number**, not a title or global ID. Verify the result with a fresh read; never change repository settings or request a broader token just to make an example run.
@@ -28,7 +70,7 @@ For repository metadata without a suitable high-level command, use the documente
 ```sh
 gh api --paginate "repos/$repo/milestones?state=open" --jq '.[] | {number, title}'
 gh api --method PATCH "repos/$repo/issues/$issue" -F "milestone=$milestone_number" --jq '.milestone | {number, title}'
-gh issue view "$issue" -R "$repo" --json labels,milestone
+gh issue view "$issue" -R "$repo" --json number,url,state,issueType,milestone,labels
 ```
 
 ## Deliver through a linked PR
@@ -36,7 +78,7 @@ gh issue view "$issue" -R "$repo" --json labels,milestone
 - In the issue, record the current phase, approved decisions, artifacts, blockers, candidate SHA, actual verification results, and the next action. Keep durable handoff and resume state there, not in a local tracker.
 - Inspect staged changes and make focused commits that reference the issue, for example `Refs #42` in the commit body (`Refs OWNER/REPO#42` across repositories). Verify the candidate before pushing.
 - With authorization, push the issue-linked branch and open a PR against the intended base with `gh pr create`. Use `Closes #42` for a same-repository issue or `Closes OWNER/REPO#42` for a cross-repository issue when the PR should close it. Use a separate keyword for each issue to be closed. GitHub interprets closing keywords in the PR body when the PR targets the repository's default branch. For a non-default target or explicitly deferred closure, record the issue URL, expected closure path, and any missing native link; a text mention alone is not evidence of a closure link. Never change the intended base just to trigger closure.
-- Include the candidate SHA, verification actually run, failures or missing checks, and relevant limitations. Compare `headRefOid` with the verified candidate SHA, and compare `closingIssuesReferences` against the canonical issue's URL; an issue number alone is ambiguous across repositories. If the candidate changed, reverify it before delivery. If an expected link is missing, correct and recheck it before claiming the delivery chain is linked.
+- Include the candidate SHA, verification actually run, failures or missing checks, and relevant limitations. Compare `headRefOid` with the verified candidate SHA, and compare `closingIssuesReferences` against the canonical issue's URL; an issue number alone is ambiguous across repositories. Confirm the PR appears in the issue's Development section via the issue's `linkedBranches`/connected PRs, not only as a text mention. If the candidate changed, reverify it before delivery. If an expected link is missing, correct and recheck it before claiming the delivery chain is linked.
 
 ```sh
 gh pr view "$pr" -R "$repo" --json url,state,baseRefName,headRefName,headRefOid,closingIssuesReferences,statusCheckRollup
@@ -47,6 +89,6 @@ Use the configured rules for the target branch and distinguish passing, pending,
 
 ## Verify merge and clean up
 
-- Before marking the task complete, recheck the issue-linked branch, applicable PR closing reference, and final candidate checks. After merge, verify the PR state and merge SHA with `gh pr view "$pr" -R "$repo" --json state,mergeCommit,mergedAt` and confirm the actual issue state with `gh issue view "$issue" -R "$issue_repo" --json url,state,closedAt`. Closed without merge, merged with the issue still open, and merged with the issue closed are different outcomes.
+- Before marking the task complete, recheck the issue-linked branch, the PR's presence in the issue's Development section, applicable PR closing reference, and final candidate checks. After merge, verify the PR state and merge SHA with `gh pr view "$pr" -R "$repo" --json state,mergeCommit,mergedAt` and confirm the actual issue state with `gh issue view "$issue" -R "$issue_repo" --json url,state,closedAt`. Closed without merge, merged with the issue still open, and merged with the issue closed are different outcomes.
 - If the issue is still open, check the recorded closure path. For a non-default target, carry the change through the intended follow-up to the default branch, or, when authorized and all acceptance criteria are met, document the merged PR in the issue and close it with `gh issue close "$issue" -R "$issue_repo" --reason completed`. Recheck the issue state. If closure is deferred, blocked, or not authorized, keep the issue open and record what remains; do not call delivery complete.
 - Verify branch and worktree ownership with `git worktree list` and `git status`. Remove only task-owned, merged, clean worktrees and branches with non-forcing Git commands after confirming they contain no unpreserved work. If safe deletion refuses (for example after a squash merge) or ownership is unclear, leave the ref intact and explain why. Preserve the delivery evidence before removing an issue-linked branch.
