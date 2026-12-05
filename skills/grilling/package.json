@@ -1,0 +1,7 @@
+{
+  "name": "@rill-framework/grilling",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/grilling/SKILL.md"
+  }
+}

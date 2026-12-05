@@ -1,0 +1,141 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "rill-framework",
+      "devDependencies": {
+        "@biomejs/biome": "2.4.2",
+        "turbo": "2.11.13",
+      },
+    },
+    "skills/blueprint": {
+      "name": "@rill-framework/blueprint",
+    },
+    "skills/brainstorming": {
+      "name": "@rill-framework/brainstorming",
+    },
+    "skills/design": {
+      "name": "@rill-framework/design",
+    },
+    "skills/documentation": {
+      "name": "@rill-framework/documentation",
+    },
+    "skills/engineering": {
+      "name": "@rill-framework/engineering",
+    },
+    "skills/grilling": {
+      "name": "@rill-framework/grilling",
+    },
+    "skills/implementation": {
+      "name": "@rill-framework/implementation",
+    },
+    "skills/integration-testing": {
+      "name": "@rill-framework/integration-testing",
+    },
+    "skills/intent": {
+      "name": "@rill-framework/intent",
+    },
+    "skills/migration": {
+      "name": "@rill-framework/migration",
+    },
+    "skills/project-operations": {
+      "name": "@rill-framework/project-operations",
+    },
+    "skills/project-portal": {
+      "name": "@rill-framework/project-portal",
+    },
+    "skills/prototype": {
+      "name": "@rill-framework/prototype",
+    },
+    "skills/pull-request": {
+      "name": "@rill-framework/pull-request",
+    },
+    "skills/quick-change": {
+      "name": "@rill-framework/quick-change",
+    },
+    "skills/refactoring": {
+      "name": "@rill-framework/refactoring",
+    },
+    "skills/verification": {
+      "name": "@rill-framework/verification",
+    },
+    "skills/versioning": {
+      "name": "@rill-framework/versioning",
+    },
+    "skills/workflow": {
+      "name": "@rill-framework/workflow",
+    },
+  },
+  "packages": {
+    "@biomejs/biome": ["@biomejs/biome@2.4.2", "", { "optionalDependencies": { "@biomejs/cli-darwin-arm64": "2.4.2", "@biomejs/cli-darwin-x64": "2.4.2", "@biomejs/cli-linux-arm64": "2.4.2", "@biomejs/cli-linux-arm64-musl": "2.4.2", "@biomejs/cli-linux-x64": "2.4.2", "@biomejs/cli-linux-x64-musl": "2.4.2", "@biomejs/cli-win32-arm64": "2.4.2", "@biomejs/cli-win32-x64": "2.4.2" }, "bin": { "biome": "bin/biome" } }, "sha512-vVE/FqLxNLbvYnFDYg3Xfrh1UdFhmPT5i+yPT9GE2nTUgI4rkqo5krw5wK19YHBd7aE7J6r91RRmb8RWwkjy6w=="],
+
+    "@biomejs/cli-darwin-arm64": ["@biomejs/cli-darwin-arm64@2.4.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-3pEcKCP/1POKyaZZhXcxFl3+d9njmeAihZ17k8lL/1vk+6e0Cbf0yPzKItFiT+5Yh6TQA4uKvnlqe0oVZwRxCA=="],
+
+    "@biomejs/cli-darwin-x64": ["@biomejs/cli-darwin-x64@2.4.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-P7hK1jLVny+0R9UwyGcECxO6sjETxfPyBm/1dmFjnDOHgdDPjPqozByunrwh4xPKld8sxOr5eAsSqal5uKgeBg=="],
+
+    "@biomejs/cli-linux-arm64": ["@biomejs/cli-linux-arm64@2.4.2", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-DI3Mi7GT2zYNgUTDEbSjl3e1KhoP76OjQdm8JpvZYZWtVDRyLd3w8llSr2TWk1z+U3P44kUBWY3X7H9MD1/DGQ=="],
+
+    "@biomejs/cli-linux-arm64-musl": ["@biomejs/cli-linux-arm64-musl@2.4.2", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-/x04YK9+7erw6tYEcJv9WXoBHcULI/wMOvNdAyE9S3JStZZ9yJyV67sWAI+90UHuDo/BDhq0d96LDqGlSVv7WA=="],
+
+    "@biomejs/cli-linux-x64": ["@biomejs/cli-linux-x64@2.4.2", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-GK2ErnrKpWFigYP68cXiCHK4RTL4IUWhK92AFS3U28X/nuAL5+hTuy6hyobc8JZRSt+upXt1nXChK+tuHHx4mA=="],
+
+    "@biomejs/cli-linux-x64-musl": ["@biomejs/cli-linux-x64-musl@2.4.2", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-wbBmTkeAoAYbOQ33f6sfKG7pcRSydQiF+dTYOBjJsnXO2mWEOQHllKlC2YVnedqZFERp2WZhFUoO7TNRwnwEHQ=="],
+
+    "@biomejs/cli-win32-arm64": ["@biomejs/cli-win32-arm64@2.4.2", "", { "os": "win32", "cpu": "arm64" }, "sha512-k2uqwLYrNNxnaoiW3RJxoMGnbKda8FuCmtYG3cOtVljs3CzWxaTR+AoXwKGHscC9thax9R4kOrtWqWN0+KdPTw=="],
+
+    "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.4.2", "", { "os": "win32", "cpu": "x64" }, "sha512-9ma7C4g8Sq3cBlRJD2yrsHXB1mnnEBdpy7PhvFrylQWQb4PoyCmPucdX7frvsSBQuFtIiKCrolPl/8tCZrKvgQ=="],
+
+    "@rill-framework/blueprint": ["@rill-framework/blueprint@workspace:skills/blueprint"],
+
+    "@rill-framework/brainstorming": ["@rill-framework/brainstorming@workspace:skills/brainstorming"],
+
+    "@rill-framework/design": ["@rill-framework/design@workspace:skills/design"],
+
+    "@rill-framework/documentation": ["@rill-framework/documentation@workspace:skills/documentation"],
+
+    "@rill-framework/engineering": ["@rill-framework/engineering@workspace:skills/engineering"],
+
+    "@rill-framework/grilling": ["@rill-framework/grilling@workspace:skills/grilling"],
+
+    "@rill-framework/implementation": ["@rill-framework/implementation@workspace:skills/implementation"],
+
+    "@rill-framework/integration-testing": ["@rill-framework/integration-testing@workspace:skills/integration-testing"],
+
+    "@rill-framework/intent": ["@rill-framework/intent@workspace:skills/intent"],
+
+    "@rill-framework/migration": ["@rill-framework/migration@workspace:skills/migration"],
+
+    "@rill-framework/project-operations": ["@rill-framework/project-operations@workspace:skills/project-operations"],
+
+    "@rill-framework/project-portal": ["@rill-framework/project-portal@workspace:skills/project-portal"],
+
+    "@rill-framework/prototype": ["@rill-framework/prototype@workspace:skills/prototype"],
+
+    "@rill-framework/pull-request": ["@rill-framework/pull-request@workspace:skills/pull-request"],
+
+    "@rill-framework/quick-change": ["@rill-framework/quick-change@workspace:skills/quick-change"],
+
+    "@rill-framework/refactoring": ["@rill-framework/refactoring@workspace:skills/refactoring"],
+
+    "@rill-framework/verification": ["@rill-framework/verification@workspace:skills/verification"],
+
+    "@rill-framework/versioning": ["@rill-framework/versioning@workspace:skills/versioning"],
+
+    "@rill-framework/workflow": ["@rill-framework/workflow@workspace:skills/workflow"],
+
+    "@turbo/darwin-64": ["@turbo/darwin-64@2.11.13", "", { "os": "darwin", "cpu": "x64" }, "sha512-5IT29i4j55E5O66+la7L8Y46ut7dFaNZqrgUIYYNtcpMt9Ql7aYnSQb/6tZ+prE2AfX1RBCAtRJE41txS2rG3w=="],
+
+    "@turbo/darwin-arm64": ["@turbo/darwin-arm64@2.11.13", "", { "os": "darwin", "cpu": "arm64" }, "sha512-YFJPayVNlhSPRIZSeERiZYGKKqPs6N6qGhim8J3GtBdv5ZjUNF1ixfnAAyCVTqFEnMSkn1W7F0Y07kca8EjWsg=="],
+
+    "@turbo/linux-64": ["@turbo/linux-64@2.11.13", "", { "os": [ "linux", "android", ], "cpu": "x64" }, "sha512-R5RIQflV4ffBDNuUwjmtmzIr6Y2UeyeeHTtultYF7cnFn3tG1RZ4GRBlpjUhHB6JxuR7l1B450hlbzdtlD3ghg=="],
+
+    "@turbo/linux-arm64": ["@turbo/linux-arm64@2.11.13", "", { "os": [ "linux", "android", ], "cpu": "arm64" }, "sha512-AwV8pVO/cH/lwx1B7SGfzUA/3e6vmPaygFp9NOSRESs6t3Wr63zrBuXlluDogAOIxIMlHDB2ZbBueDsBnQxh2Q=="],
+
+    "@turbo/windows-64": ["@turbo/windows-64@2.11.13", "", { "os": "win32", "cpu": "x64" }, "sha512-PGXYTaFaN3FZloe4RffNGJmfB+TIWlqQgKK1PVyKwPN+PUzxGa+byxHBWFHredMaVbnUc6L/F6/QR4iHyM/wug=="],
+
+    "@turbo/windows-arm64": ["@turbo/windows-arm64@2.11.13", "", { "os": "win32", "cpu": "arm64" }, "sha512-YdRHWstBUHWt/eChOEM4f9LT0dPiWK5SNgtV77bLCr3JNke9M5E7metqelNYj+tXe36dH0BZrk2CMnFlWqHKng=="],
+
+    "turbo": ["turbo@2.11.13", "", { "optionalDependencies": { "@turbo/darwin-64": "2.11.13", "@turbo/darwin-arm64": "2.11.13", "@turbo/linux-64": "2.11.13", "@turbo/linux-arm64": "2.11.13", "@turbo/windows-64": "2.11.13", "@turbo/windows-arm64": "2.11.13" }, "bin": { "turbo": "bin/turbo" } }, "sha512-2EZ8StW6tqaj71HGF60oUOmJrPQHidmZ5dcwv2VORofya9JthVrfZhxbzRMx/QxjPwYi754i2h5RFsZSDzpnaQ=="],
+  }
+}

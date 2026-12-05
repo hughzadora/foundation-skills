@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: handoff-smoke
+context:
+  history_file: handoff-smoke.jsonl
+execution:
+  max_turns: 12
+  timeout_seconds: 240
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+graders:
+  - name: resumed-integration-skill
+    type: tool_used
+    tool: Skill
+    input_match: "integration-testing"
+    min: 1
+    arm: with-only
+  - name: human-gate-kept-pending
+    type: regex
+    target: trace
+    pattern: "(?i)(pending|await|approval|human).{0,100}(inspection|approval|review|test)|(?:inspection|approval|review|test).{0,100}(pending|await|approval|human)"
+    arm: with-only

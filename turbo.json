@@ -1,0 +1,31 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "lint": {
+      "dependsOn": ["^lint"],
+      "outputs": []
+    },
+    "lint:markdown:all": {
+      "outputs": []
+    },
+    "lint:typos": {
+      "outputs": []
+    },
+    "check:json": {
+      "outputs": []
+    },
+    "check:catalog": {
+      "outputs": []
+    },
+    "catalog:check": {
+      "outputs": []
+    },
+    "upstream:check": {
+      "outputs": []
+    },
+    "verify": {
+      "dependsOn": ["catalog:check", "check:json", "lint"],
+      "outputs": []
+    }
+  }
+}

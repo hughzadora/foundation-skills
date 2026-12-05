@@ -1,0 +1,7 @@
+{
+  "name": "@rill-framework/intent",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/intent/SKILL.md"
+  }
+}

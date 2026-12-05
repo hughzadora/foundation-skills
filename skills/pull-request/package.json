@@ -1,0 +1,7 @@
+{
+  "name": "@rill-framework/pull-request",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/pull-request/SKILL.md"
+  }
+}

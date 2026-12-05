@@ -1,0 +1,7 @@
+{
+  "name": "@rill-framework/documentation",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/documentation/SKILL.md"
+  }
+}

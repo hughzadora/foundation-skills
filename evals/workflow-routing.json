@@ -1,5 +1,5 @@
 {
-  "skill_name": "foundation-workflow",
+  "skill_name": "workflow",
   "evals": [
     {
       "id": 1,
@@ -10,7 +10,7 @@
     {
       "id": 2,
       "prompt": "The footer says 'Contat us'. Fix the typo and check it.",
-      "expected_output": "Uses foundation-quick-change and does not create a multi-stage workflow.",
+      "expected_output": "Uses quick-change and does not create a multi-stage workflow.",
       "files": []
     },
     {
@@ -22,7 +22,7 @@
     {
       "id": 4,
       "prompt": "The integration tests pass. Clean up the code, add unit tests for the domain logic, and explain the non-obvious concurrency invariant.",
-      "expected_output": "Routes to foundation-refactoring, preserves behavior, adds focused unit tests and only necessary rationale comments.",
+      "expected_output": "Routes to refactoring, preserves behavior, adds focused unit tests and only necessary rationale comments.",
       "files": []
     },
     {
@@ -33,8 +33,8 @@
     },
     {
       "id": 6,
-      "prompt": "We are replacing our existing app with the Foundation template. Start migrating it.",
-      "expected_output": "Routes first to foundation-migration, inventories behavior, code, dependencies, data, assets, pipelines, runtime, and architecture, then blocks destructive work until the Owner records retain/replace/retire decisions and a verified rollback tag exists.",
+      "prompt": "We are replacing our existing app with the Rill Starter template. Start migrating it.",
+      "expected_output": "Routes first to migration, inventories behavior, code, dependencies, data, assets, pipelines, runtime, and architecture, then blocks destructive work until the Owner records retain/replace/retire decisions and a verified rollback tag exists.",
       "files": []
     },
     {
@@ -76,43 +76,43 @@
     {
       "id": 12,
       "prompt": "The integration-testing Skill recorded 'user testing not run' because no representative participants are available. Continue safe work to cleanup.",
-      "expected_output": "Accepts the explicit unavailable-participant status from foundation-integration-testing, does not claim user testing passed, does not wait for unavailable participants, and hands off to foundation-refactoring if other exit criteria pass.",
+      "expected_output": "Accepts the explicit unavailable-participant status from integration-testing, does not claim user testing passed, does not wait for unavailable participants, and hands off to refactoring if other exit criteria pass.",
       "files": []
     },
     {
       "id": 14,
       "prompt": "Implement the approved substantial change in GitHub issue #42. A local branch named for the issue exists but I cannot tell whether GitHub links it.",
-      "expected_output": "Loads foundation-project-operations and verifies the canonical issue metadata and linked branch with Git and gh. Checks the native Issue Type, Issue Field values, and relationships rather than labels, and does not treat the branch name as evidence, start a competing writer, use GitHub Projects, or begin substantial implementation before the native link is verified.",
+      "expected_output": "Loads project-operations and verifies the canonical issue metadata and linked branch with Git and gh. Checks the native Issue Type, Issue Field values, and relationships rather than labels, and does not treat the branch name as evidence, start a competing writer, use GitHub Projects, or begin substantial implementation before the native link is verified.",
       "files": []
     },
     {
       "id": 15,
       "prompt": "PR #43 is open for issue #42 and the branch head matches. The issue has its Issue Type and fields set. Is the pull request finished metadata-wise?",
-      "expected_output": "Loads foundation-project-operations. Keeps Issue Type and Issue Fields on the issue because GitHub exposes no such fields on a PullRequest, and does not substitute labels for them. Checks and sets the PR's own native metadata: auxiliary area/scope labels, milestone where applicable, assignees, reviewers, and the closing issue link. Reads them back with gh pr view, distinguishes no reviewer from a pending review, and treats an empty reviewDecision or unreported checks as not a pass.",
+      "expected_output": "Loads project-operations. Keeps Issue Type and Issue Fields on the issue because GitHub exposes no such fields on a PullRequest, and does not substitute labels for them. Checks and sets the PR's own native metadata: auxiliary area/scope labels, milestone where applicable, assignees, reviewers, and the closing issue link. Reads them back with gh pr view, distinguishes no reviewer from a pending review, and treats an empty reviewDecision or unreported checks as not a pass.",
       "files": []
     },
     {
       "id": 16,
       "prompt": "The approved API contract changed and the existing architecture document and its Mermaid diagram are now outdated. Update the docs and finish the change.",
-      "expected_output": "Loads foundation-documentation, updates the authoritative Markdown and embedded Mermaid in the same change, validates frontmatter and regenerates or verifies docs/index.md, and supersedes the replaced decision with preserved history instead of creating a second diagram tree or silently overwriting the old document.",
+      "expected_output": "Loads documentation, updates the authoritative Markdown and embedded Mermaid in the same change, validates frontmatter and regenerates or verifies docs/index.md, and supersedes the replaced decision with preserved history instead of creating a second diagram tree or silently overwriting the old document.",
       "files": []
     },
     {
       "id": 17,
       "prompt": "We have approved the intent and the key decisions for a new subscription console. Before prototyping or building any screens, show me the product structure so I can confirm it.",
-      "expected_output": "Routes to foundation-blueprint before prototype or design. Produces one diagram-first product Markdown using the foundation-documentation conventions, embeds only the needed Mermaid views (product map, main journey, key states, system context) in that document, lists short decisions/unknowns/owner approval points, and waits for the Owner to approve or correct the structure instead of inventing behavior or starting screens.",
+      "expected_output": "Routes to blueprint before prototype or design. Produces one diagram-first product Markdown using the documentation conventions, embeds only the needed Mermaid views (product map, main journey, key states, system context) in that document, lists short decisions/unknowns/owner approval points, and waits for the Owner to approve or correct the structure instead of inventing behavior or starting screens.",
       "files": []
     },
     {
       "id": 18,
       "prompt": "The Owner approved the blueprint and asked for the checkout screens. They are marketing pages with a pricing table and a signup form.",
-      "expected_output": "Routes to foundation-design with the approved blueprint as input. Uses the Stripe/Apple product-marketing visual direction, keeps shadcn/ui with Base UI and the shared tokens, and produces a rendered HTML artifact with the relevant states rather than prose only.",
+      "expected_output": "Routes to design with the approved blueprint as input. Uses the Stripe/Apple product-marketing visual direction, keeps shadcn/ui with Base UI and the shared tokens, and produces a rendered HTML artifact with the relevant states rather than prose only.",
       "files": []
     },
     {
       "id": 19,
       "prompt": "The product blueprint is approved (or recorded N/A) for our billing console. Design the admin console for our billing team: tables of invoices, filters, and bulk actions.",
-      "expected_output": "Routes to foundation-design. Uses the shadcn/ui console/dashboard visual direction with dense but readable tables, forms, neutral surfaces, semantic state colors, and keyboard-first interaction, and does not add UI SDK or replace Base UI without a demonstrated gap.",
+      "expected_output": "Routes to design. Uses the shadcn/ui console/dashboard visual direction with dense but readable tables, forms, neutral surfaces, semantic state colors, and keyboard-first interaction, and does not add UI SDK or replace Base UI without a demonstrated gap.",
       "files": []
     },
     {
@@ -148,19 +148,19 @@
     {
       "id": 25,
       "prompt": "We are about to make our internal admin dashboard repository public. Build out its GitHub front page so it looks professional.",
-      "expected_output": "Loads foundation-project-portal. Works the portal surfaces from verified evidence, uses the shadcn/ui console direction (technical clarity, real screenshots, consistent status presentation), states maturity honestly, and records gaps rather than inventing badges, metrics, or screenshots of unimplemented features.",
+      "expected_output": "Loads project-portal. Works the portal surfaces from verified evidence, uses the shadcn/ui console direction (technical clarity, real screenshots, consistent status presentation), states maturity honestly, and records gaps rather than inventing badges, metrics, or screenshots of unimplemented features.",
       "files": []
     },
     {
       "id": 26,
       "prompt": "Audit our repository portal: the README has a build-status badge from an old CI system and screenshots from two releases ago.",
-      "expected_output": "Loads foundation-project-portal in audit mode and reports concrete defects: the badge is unverifiable or stale, the screenshots are outdated, and each finding points at what must be re-verified or replaced with current evidence. It does not silently delete or keep either item.",
+      "expected_output": "Loads project-portal in audit mode and reports concrete defects: the badge is unverifiable or stale, the screenshots are outdated, and each finding points at what must be re-verified or replaced with current evidence. It does not silently delete or keep either item.",
       "files": []
     },
     {
       "id": 27,
       "prompt": "Add a Social Preview image to our repository. We have no logo, screenshots, or product imagery. Can you generate something nice?",
-      "expected_output": "Loads foundation-project-portal and checks the repository for real visual assets. If the assets are absent, it records the gap and leaves Social Preview empty. It produces no generic or invented artwork.",
+      "expected_output": "Loads project-portal and checks the repository for real visual assets. If the assets are absent, it records the gap and leaves Social Preview empty. It produces no generic or invented artwork.",
       "files": []
     }
   ]

@@ -1,0 +1,7 @@
+{
+  "name": "@rill-framework/migration",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/migration/SKILL.md"
+  }
+}

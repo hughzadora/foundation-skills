@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "rill-framework",
+  "description": "An agent project-development framework and design built on mature upstream tools.",
+  "owner": {
+    "name": "Rill Framework contributors",
+    "url": "https://github.com/hughzadora/rill-framework"
+  },
+  "plugins": [
+    {
+      "name": "rill-framework",
+      "description": "An agent project-development framework with portable lifecycle skills.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "rill-framework",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "skills/*"
+  ],
+  "scripts": {
+    "lint": "bun run lint:markdown && bun run lint:typos",
+    "lint:markdown": "bun run scripts/lint-markdown.ts",
+    "lint:markdown:all": "rumdl check .",
+    "format:markdown": "rumdl fmt .",
+    "lint:typos": "typos",
+    "verify": "bun run lint && bun run test:scripts && claude plugin validate . --strict && bun run check:json && bun run catalog:check && bun run upstream:check && git diff --check",
+    "test:scripts": "bun test",
+    "check:json": "bun -e 'for (const p of [\"plugin.json\",\"catalog.json\",\"upstream.json\",\"renovate.json\",\".claude-plugin/plugin.json\",\".claude-plugin/marketplace.json\",\".agents/plugins/marketplace.json\", ...new Bun.Glob(\"skills/*/package.json\").scanSync()]) JSON.parse(await Bun.file(p).text());'",
+    "catalog:check": "bun run scripts/check-catalog.ts",
+    "catalog:write": "bun run scripts/check-catalog.ts --write",
+    "upstream:check": "bun run scripts/check-upstream.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.2",
+    "turbo": "2.11.13"
+  }
+}

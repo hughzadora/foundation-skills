@@ -1,0 +1,7 @@
+{
+  "name": "@rill-framework/project-portal",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/project-portal/SKILL.md"
+  }
+}

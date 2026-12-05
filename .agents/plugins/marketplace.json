@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/core/src/plugins/marketplace.schema.json",
+  "name": "rill-framework",
+  "interface": {
+    "displayName": "Rill Framework"
+  },
+  "plugins": [
+    {
+      "name": "rill-framework",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hughzadora/rill-framework.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
