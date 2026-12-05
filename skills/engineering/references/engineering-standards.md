@@ -16,6 +16,7 @@ Use the following preferred choices for the web starter. Resolve exact compatibl
 | ---------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | Monorepo                     | Turborepo + Bun workspaces           | Default repository layout and native task graph                                                 |
 | Language                     | TypeScript                           | Strict type checking; domain types derived from their authoritative schemas where appropriate   |
+| Toolchain manager            | mise                                 | Pin project developer tools in the committed `mise.toml`                                         |
 | Package manager              | Bun                                  | One lockfile; frozen installation in CI                                                         |
 | Frontend                     | React + Vite 8                       | Default web build and runtime targets supported by the selected framework                       |
 | Full-stack framework         | TanStack Start, Router, Query        | Native routing, server functions and server-state management where needed                       |
@@ -23,7 +24,8 @@ Use the following preferred choices for the web starter. Resolve exact compatibl
 | Styling and motion           | Tailwind CSS v4 + Motion             | Theme tokens; purposeful motion, used where it adds value                                       |
 | HTTP API                     | Hono + Zod                           | Add when the product needs explicit HTTP endpoints; no competing router or validation layer     |
 | Persistence                  | Drizzle ORM                          | Add when durable relational data is needed; use reviewed migrations                             |
-| Authentication               | Better Auth                          | Add when accounts or sessions are needed; no handwritten authentication framework               |
+| Authentication               | Better Auth                          | Add when accounts or sessions are needed; owns identity and sessions                             |
+| Auth data validation         | Zod                                  | Validate auth inputs and claims; authorization remains explicit application logic               |
 | Lint                         | Oxc (Oxlint)                         | Native project-wide lint configuration                                                          |
 | Formatting                   | Oxc (Oxfmt)                          | One canonical formatter                                                                         |
 | Type checking                | Oxc (tsrs), subject to qualification | Preferred evaluation target; retain supported TypeScript checking until equivalence is verified |

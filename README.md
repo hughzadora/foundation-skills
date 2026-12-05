@@ -46,6 +46,17 @@ Principles, frameworks, and tools used by this repository are listed in the [cat
 
 Each phase skill owns a different part of the lifecycle. The workflow skill only routes between them and records handoffs; it does not duplicate their instructions.
 
+## Development setup
+
+Requirements: mise. Tool versions are pinned in [`mise.toml`](mise.toml).
+
+```sh
+mise install
+bun install --frozen-lockfile
+```
+
+Bun manages dependencies and the committed `bun.lock` is authoritative.
+
 ## Install
 
 Rill Framework is distributed through native Claude Code, Codex, and OMP plugins and their marketplaces. Each plugin installs the complete project-development Skill set from this repository.
