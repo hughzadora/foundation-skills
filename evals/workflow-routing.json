@@ -126,6 +126,24 @@
       "prompt": "This host does not have ast-grep installed. Build the product blueprint for an existing project anyway.",
       "expected_output": "Reports that ast-grep and ast-grep-outline are unavailable rather than pretending they ran, falls back to repository documentation and text search, and still produces the diagram-first product Markdown with the Owner approval gate.",
       "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "I changed one component's copy and a helper's types. What checks should I run before committing, and how do I avoid a full Chromium run every time?",
+      "expected_output": "Applies tiered verification: staged-only format/lint plus a commit-msg check at commit time, fast local checks for the touched files, the affected-scope tier after the change, and the full PR tier only before review. Does not run the full suite on every commit and does not require a browser download; browser tier is skipped with a reason because the change is not a material UI/user-journey change.",
+      "files": []
+    },
+    {
+      "id": 23,
+      "prompt": "We are wiring pre-commit and commit-msg hooks. How should they be configured so a commit stays fast and invalid messages are rejected?",
+      "expected_output": "Uses Lefthook with staged-only format and lint that re-stages formatter fixes, plus Commitlint on the commit-msg file. Does not run whole-repository lint/tests on every commit, does not add a second formatter or ESLint, and states that hooks do not make a commit semantically atomic.",
+      "files": []
+    },
+    {
+      "id": 24,
+      "prompt": "The user journey changed and acceptance requires browser E2E, but this machine has no compatible browser installed. What now?",
+      "expected_output": "Runs the browser tier only because the change is a material user-journey change with an explicit acceptance requirement, reuses any installed compatible browser and persistent Playwright cache, and uses CI as the fallback rather than downloading a browser locally or silently marking the check as passed.",
+      "files": []
     }
   ]
 }

@@ -42,6 +42,7 @@ When the host provides Poteto/pstack principle skills, use the relevant upstream
 - **Correctness before appearance.** Use strict types, validate external inputs at boundaries, model domain states explicitly, make state-changing operations idempotent, isolate concurrent writers, and test observable behavior. Never weaken checks or assertions to make a change pass.
 - **Low-capability-model resilience.** Decompose work into small, bounded, verifiable units with explicit outcomes. Prefer deterministic tools, repository scripts, compiler checks, and tests over long prompt-only procedures. Detect repeated no-progress loops early, stop, diagnose the cause, and change approach instead of consuming hours without delivery.
 - **Local terminal first.** Use model reasoning for exploration, framing, design, diagnosis, and semantic review. Delegate deterministic work such as search, formatting, lint, type checking, tests, builds, browser automation, and artifact inspection to local tools. CI is a fallback for unavailable local environments, hosted-only credentials, OS matrices, or authoritative remote checks.
+- **Tiered verification.** Run the cheapest check that can catch a defect where it appears, and reserve the full suite for review-ready candidates. Tiering narrows scope; it never weakens a check or lets a skipped check read as passing. See [verification tiers](references/verification-tiers.md).
 - **Git hygiene.** Use one writer per branch/worktree. Create task branches only when useful, inspect staged changes, commit coherent units, preserve unrelated work, and clean up task-owned merged branches and worktrees. Never force-push, force-clean, or discard unknown work.
 - **Harness independence.** Use standard Agent Skills and documented, host-native capabilities. Do not hardcode a particular model provider, proprietary harness API, MCP server, plugin, hook, or client. Use native structured questions and approval controls when available; otherwise ask one essential question directly. Do not turn every idea into a questionnaire.
 
@@ -74,5 +75,6 @@ The stages are intent distillation, brainstorming when needed, a diagram-first p
 ## References
 
 - [Architecture and dead-code governance](references/architecture-and-dead-code.md) — language-aware dependency-boundary, cycle, and unused-code checks.
+- [Verification tiers and commit hygiene](references/verification-tiers.md) — fast local, affected-scope, full PR, and conditional browser tiers, plus EditorConfig, Lefthook, and Commitlint.
 - [Engineering standards](references/engineering-standards.md) — preferred web stack, UI/UX principles, Cloudflare options, delivery, local execution, and acceptance criteria.
 - [Foundation starter](https://github.com/hughzadora/foundation) — optional upstream-generated TanStack Start and Turborepo project template.
