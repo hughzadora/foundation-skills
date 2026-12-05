@@ -27,13 +27,14 @@ For substantial work, move through these distinct skills in order. Load one phas
 | Phase | Skill | Required handoff |
 | --- | --- | --- |
 | 1. Intent and distillation | `foundation-intent`, then `brainstorming` when material choices remain; `grilling` when explicitly requested | A concise intent brief with confirmed decisions, acceptance, constraints, non-goals, and unresolved product questions |
-| 2. Rapid prototype | `foundation-prototype` | A disposable prototype or an evidence-backed reason it cannot answer a material question |
-| 3. Design | `foundation-design` | A reviewable HTML design artifact for user-facing work, plus the approved interaction and visual contract |
-| 4. First implementation | `foundation-implementation` | Working behavior matching the approved design and scope |
-| 5. Integration and user testing | `foundation-integration-testing` | Integration/browser results, user-journey evidence, and an honest user-test status |
-| 6. Code cleanup | `foundation-refactoring` | Simplified production code, necessary rationale comments, and applicable focused unit tests |
-| 7. Second verification and inspection | `foundation-verification` | Fresh complete verification, manual artifact inspection, independent review, and remaining limitations |
-| 8. Pull request | `foundation-pull-request` | A ready-for-review PR with traceable intent, decisions, artifacts, and evidence |
+| 2. Product blueprint | `foundation-blueprint` | One diagram-first product Markdown the Owner has approved, or `N/A` with a reason |
+| 3. Rapid prototype | `foundation-prototype` | A disposable prototype or an evidence-backed reason it cannot answer a material question |
+| 4. Design | `foundation-design` | A reviewable HTML design artifact for user-facing work, plus the approved interaction and visual contract |
+| 5. First implementation | `foundation-implementation` | Working behavior matching the approved design and scope |
+| 6. Integration and user testing | `foundation-integration-testing` | Integration/browser results, user-journey evidence, and an honest user-test status |
+| 7. Code cleanup | `foundation-refactoring` | Simplified production code, necessary rationale comments, and applicable focused unit tests |
+| 8. Second verification and inspection | `foundation-verification` | Fresh complete verification, manual artifact inspection, independent review, and remaining limitations |
+| 9. Pull request | `foundation-pull-request` | A ready-for-review PR with traceable intent, decisions, artifacts, and evidence |
 
 A phase may be skipped only when its skill's entry criteria do not apply. Record `N/A` and the concrete reason in the existing GitHub issue. Never silently skip a phase or claim a skipped check passed.
 
@@ -43,6 +44,7 @@ For substantial work, add this compact checklist to the existing GitHub issue. M
 
 ```markdown
 - [ ] Intent distilled and decisions recorded
+- [ ] Product blueprint approved by the Owner (or N/A with reason)
 - [ ] Rapid prototype evaluated (or N/A with reason)
 - [ ] HTML design reviewed and approved (or N/A with reason)
 - [ ] First implementation complete; existing unit regression tests pass

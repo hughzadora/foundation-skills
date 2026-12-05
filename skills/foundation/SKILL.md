@@ -49,15 +49,16 @@ When the host provides Poteto/pstack principle skills, use the relevant upstream
 
 Do not use this skill as a substitute for a development process. For substantial work, use `foundation-workflow` as a lightweight phase router, then load the separate skill for the current phase. Each phase skill owns its own method, inputs, outputs, and exit criteria. Load one phase at a time and record handoffs in the existing GitHub issue.
 
-The stages are intent distillation, brainstorming when needed, rapid prototype, HTML-backed design, first implementation, integration and genuine user testing, cleanup and unit tests, second verification and manual inspection, and pull request. Small, obvious changes use `foundation-quick-change` instead.
+The stages are intent distillation, brainstorming when needed, a diagram-first product blueprint, rapid prototype, HTML-backed design, first implementation, integration and genuine user testing, cleanup and unit tests, second verification and manual inspection, and pull request. Small, obvious changes use `foundation-quick-change` instead.
 
-`brainstorming` and `grilling` remain distinct upstream-derived thinking skills. They are not substitutes for prototype, design, implementation, testing, refactoring, verification, or delivery.
+`brainstorming` and `grilling` remain distinct upstream-derived thinking skills. They are not substitutes for blueprint, prototype, design, implementation, testing, refactoring, verification, or delivery.
 
 ## Skill boundaries
 
 - `foundation` defines engineering preferences and product-quality principles.
 - `foundation-workflow` classifies work and routes substantial changes through the phase skills. It contains no duplicate phase instructions.
 - `foundation-intent`, `brainstorming`, and `grilling` handle intent clarification and product decisions.
+- `foundation-blueprint` produces the Owner-approved, diagram-first product Markdown that frames later design.
 - `foundation-prototype` explores uncertain approaches with disposable artifacts.
 - `foundation-design` creates the reviewable HTML design and interaction contract.
 - `foundation-implementation` delivers the first working production pass.

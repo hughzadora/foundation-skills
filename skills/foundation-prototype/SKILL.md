@@ -9,7 +9,7 @@ A prototype is a cheap instrument for answering a named question. It is not the 
 
 ## Entry criteria
 
-Read the approved intent brief. Name the uncertainty the prototype must resolve, such as layout, information density, navigation, interaction, state transitions, timing, or technical feasibility. If there is no consequential uncertainty, mark this phase N/A and proceed to design.
+Read the approved intent brief and the approved product blueprint, when one exists. Name the uncertainty the prototype must resolve, such as layout, information density, navigation, interaction, state transitions, timing, or technical feasibility. If there is no consequential uncertainty, mark this phase N/A and proceed to design.
 
 ## Process
 
