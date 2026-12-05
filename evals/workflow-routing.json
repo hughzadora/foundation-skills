@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "I want to add a new onboarding flow. Users are abandoning setup and I am not sure whether the current step-by-step wizard or a single-page checklist is better. Explore it and then build it.",
-      "expected_output": "Routes through intent, brainstorming, prototype, HTML design, implementation, integration/user testing, cleanup, second verification, and PR. Does not start implementation before the design is approved.",
+      "expected_output": "Routes through intent, brainstorming, an Owner-approved product blueprint, prototype, HTML design, implementation, integration/user testing, cleanup, second verification, and PR. Does not start implementation before the design is approved.",
       "files": []
     },
     {
@@ -111,7 +111,7 @@
     },
     {
       "id": 19,
-      "prompt": "Design the admin console for our billing team: tables of invoices, filters, and bulk actions.",
+      "prompt": "The product blueprint is approved (or recorded N/A) for our billing console. Design the admin console for our billing team: tables of invoices, filters, and bulk actions.",
       "expected_output": "Routes to foundation-design. Uses the shadcn/ui console/dashboard visual direction with dense but readable tables, forms, neutral surfaces, semantic state colors, and keyboard-first interaction, and does not add UI SDK or replace Base UI without a demonstrated gap.",
       "files": []
     },

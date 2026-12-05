@@ -57,11 +57,11 @@ If `ast-grep` or `ast-grep-outline` is not installed, say so and fall back to re
 
 ## Owner review
 
-Present the rendered blueprint, or its Markdown source when no renderer is available, with only the short **Decisions**, **Unknowns**, and **Owner approval points** lists. Ask the Owner to approve or correct the product structure. Record the actual response in the GitHub issue. Silence is not approval; keep the document `draft` and do not proceed to prototype or design for the affected scope until the Owner responds or explicitly overrides.
+Present the rendered blueprint, or its Markdown source when no renderer is available, with only the short **Decisions**, **Unknowns**, and **Owner approval points** lists. Ask the Owner to approve or correct the product structure. Record the actual response in the GitHub issue. A correction is not approval: apply it, then ask for approval of the corrected structure. Keep the document `draft` and do not proceed to prototype or design for the affected scope until the Owner approves the current structure or explicitly overrides.
 
 ## Exit criteria
 
 - One authoritative product Markdown document holds the needed Mermaid views and is validated by the project's documentation check.
-- The Owner has approved or corrected the structure, and the approval is recorded.
+- The Owner has approved the current structure, and the approval is recorded. A correction is applied and re-presented before approval counts.
 - Decisions and unknowns are explicit; the document is `active` after approval.
 - Hand off the approved blueprint and its issue link to `foundation-prototype`. When prototyping is not needed, hand off directly to `foundation-design`.

@@ -9,7 +9,7 @@ This phase defines what the user will experience. It is separate from rapid prot
 
 ## Process
 
-1. Read the approved intent brief, the approved product blueprint, and prototype findings. Do not reopen settled decisions without new evidence.
+1. Read the approved intent brief, the approved product blueprint when one exists, and prototype findings. Do not reopen settled decisions without new evidence.
 2. Inspect the existing product, design system, component library, and upstream UI patterns. Reuse established components and conventions where they fit. Do not impose a generic SaaS layout or a new design system without a demonstrated need.
 3. Define the design direction: information hierarchy, content, layout, typography, semantic tokens, component usage, navigation, interaction states, responsive behavior, accessibility, and motion. Preserve product-specific brand freedom, using the visual direction below.
 4. Build a reviewable HTML artifact that can run locally without changing production behavior. It should show the real content hierarchy and the important interactions, not merely a decorative static mockup.
