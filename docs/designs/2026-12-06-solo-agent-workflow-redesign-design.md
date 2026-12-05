@@ -92,6 +92,18 @@ Optimize Foundation and Foundation Skills for one person delegating end-to-end d
 - Implementation call: first inventory every modified and untracked path. Preserve all user work, and only create commits from an explicitly classified, reviewed set of project files.
 - Implementation call: third-party discovery of individual Skill files is outside supported distribution and is not an acceptance check. Verify the extended `upstream.json` format is still matched correctly by Renovate.
 
+## Brand and repository rename decision — 2026-12-06
+
+The Owner approved renaming both repositories and their technical identifiers under the Rill brand to make their distinct roles clear:
+
+- **Rill Framework**: repository slug `rill-framework`; the agent project-development framework and design, distributed as a complete native plugin/marketplace named `rill-framework`.
+- **Rill Starter**: repository slug `rill-starter`; the web template driven by the Skills framework, with its root package and generated application identity renamed to `rill-starter` / Rill Starter.
+- Rename all `foundation-*` Skill IDs and directories to their capability short names (`foundation-workflow` → `workflow`, `foundation-project-portal` → `project-portal`, and so on). Rename the existing `foundation` principles Skill to `engineering`. Keep `brainstorming` and `grilling` as-is.
+- Rename Skill workspace packages to `@rill-framework/<short-name>`. Use the Rill Framework name for plugin/marketplace identities and update catalog/upstream paths, manifests, docs, links, and evaluation fixtures.
+- Do not publish legacy Skill-ID or plugin-name aliases. GitHub's old repository URL redirects are relied upon after the explicit repository rename; cross-repository links must be updated to the new URLs.
+- State the reciprocal dogfooding relationship: the ongoing Rill Starter development uses Rill Framework; Rill Framework uses real Starter development feedback to improve. Consumers can use Rill Starter without installing Rill Framework.
+- Migrate both repositories locally as one coordinated candidate and verify them before requesting review. Keep commits separated by repository and concern. Only after candidate review, coordinate the GitHub repository renames, update the published links, and publish the branches. Do not push, rename repositories, merge PR #21, or create tags before explicit authorization for those outward-facing actions.
+
 ## Open implementation detail
 
 A read-only compatibility check must confirm the exact manifest schemas and validation commands for each plugin host before choosing how to generate shared manifest data. The implementation must retain host-native output schemas where necessary.
