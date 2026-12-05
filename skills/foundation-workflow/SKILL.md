@@ -35,28 +35,16 @@ For substantial work, move through these distinct skills in order. Load one phas
 | 5. First implementation | `foundation-implementation` | Working behavior matching the approved design and scope |
 | 6. Integration and user testing | `foundation-integration-testing` | Integration/browser results, user-journey evidence, and an honest user-test status |
 | 7. Code cleanup | `foundation-refactoring` | Simplified production code, necessary rationale comments, and applicable focused unit tests |
-| 8. Second verification and inspection | `foundation-verification` | Fresh complete verification, manual artifact inspection, independent review, and remaining limitations |
+| 8. Second verification and inspection | `foundation-verification` | Scope-appropriate fresh verification, manual artifact inspection when applicable, independent review when warranted, and remaining limitations |
 | 9. Pull request | `foundation-pull-request` | A ready-for-review PR with traceable intent, decisions, artifacts, and evidence |
 
 A phase may be skipped only when its skill's entry criteria do not apply. Record `N/A` and the concrete reason in the existing GitHub issue. Never silently skip a phase or claim a skipped check passed.
 
-## Issue checklist
+## Progress tracking
 
-For substantial work, add this compact checklist to the existing GitHub issue. Mark a phase complete only when its output exists. Use `N/A — <reason>` for a genuinely inapplicable phase.
+For multi-step work, build and maintain the harness-native TODO list from the issue's acceptance criteria, actual parent/child relationships, dependencies, and phase gates. Keep it readable to the Owner: mark completed, active, pending, and blocked tasks accurately, with the next action visible. Do not copy the TODO list into a new document or duplicate it in an issue comment.
 
-```markdown
-- [ ] Intent distilled and decisions recorded
-- [ ] Product blueprint approved by the Owner (or N/A with reason)
-- [ ] Rapid prototype evaluated (or N/A with reason)
-- [ ] HTML design reviewed and approved (or N/A with reason)
-- [ ] First implementation complete; existing unit regression tests pass
-- [ ] Integration journeys pass; browser tier run or N/A with reason; user-test status recorded
-- [ ] Cleanup complete; focused unit tests added for new logic/edge cases (or N/A with reason)
-- [ ] Second verification complete at the full PR tier; browser tier run or N/A with reason; human UI inspection complete (or N/A for non-user-facing work)
-- [ ] Ready-for-review PR opened
-```
-
-Do not create a second tracker, a workflow database, or mandatory documents for each checkbox. Link the actual issue, design HTML, test evidence, and PR.
+Use GitHub's native parent/sub-issue relationship to show which deliverables belong to a parent. Use `blocked-by` only for real execution dependencies; parentage alone does not establish order. The parent issue records shared decisions, integrated scope, and links to its children; each child keeps its own scope and acceptance criteria. GitHub relationships, commits, PRs, and checks remain durable delivery evidence. TODO status is a progress view, not proof of completion.
 
 - **Versioning:** when the requested delivery includes a version or release decision for a versioned artifact, consult `foundation-versioning` before final verification so the authoritative version and applicable changelog change are part of the verified candidate and can be reviewed with the PR. If no version or release decision is part of the requested delivery, do not add one solely because the artifact has a version source. Create an annotated version tag only after the accepted change is merged and the exact verified commit is known. This is not a required release process for trivial or unversioned changes.
 
@@ -69,8 +57,8 @@ Foundation's explicit user preferences take precedence where they differ from a 
 ## Handoffs and continuity
 
 - Use the existing GitHub issue as the durable workflow record. For substantial GitHub work, load `foundation-project-operations` to establish the canonical issue and verify its linked branch before implementation.
-- Keep the phase checklist, approved decisions, links to temporary artifacts, verification evidence, and blockers in that issue. Do not create a second task database or a pile of mandatory documents.
-- Apply tiered verification: fast local checks while editing, affected-scope checks after a coherent change, the full PR tier before review, and the browser tier only for material UI/user-journey changes or explicit acceptance criteria. Record which tiers ran and which were skipped or not applicable; the `foundation` skill's `references/verification-tiers.md` defines the tiers, EditorConfig baseline, Lefthook and Commitlint setup, and browser rules.
+- Keep approved decisions, links to artifacts, verification evidence, and material blockers in the issue. Maintain the harness-native TODO list for visible execution progress; do not copy it into another document or duplicate it in the issue. GitHub's native issue relationships, PRs, commits, and checks remain the durable delivery evidence.
+- Apply the issue hierarchy and change impact rules in `foundation/references/verification-tiers.md`. Select checks for each bounded issue and candidate; do not repeat a completed parent or sibling suite unless relevant scope, candidate evidence, or required checks changed. Parent integration candidates run the combined verification appropriate to the integrated scope; independent work escalates by risk. Record the candidate SHA, checks run or reused, stale evidence, and skipped checks with reasons. Repository-required checks always apply.
 - When a change alters product behavior, data or API contracts, or architecture boundaries, load `foundation-documentation` and update the owning Markdown, embedded diagrams, and executable contracts in the same change. Judge this from the change itself, not from whether documentation was already edited.
 - Each phase starts from the prior phase's actual artifact and decision record, not a summary invented from memory.
 - A phase is complete only when its output exists and its exit condition is met. A successful command, generated checklist, skill invocation, or agent assertion alone is not evidence that a phase completed.

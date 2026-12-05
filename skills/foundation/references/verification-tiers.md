@@ -1,6 +1,6 @@
 # Verification tiers and commit hygiene
 
-Run the cheapest check that can catch a defect at the point where the defect can appear. Reserve the full suite for review-ready candidates. Tiers narrow scope; they never weaken a check, and a skipped check is reported as skipped, not as passing.
+Run the cheapest check that can catch a defect at the point where the defect can appear. Select checks from the actual issue hierarchy, approved scope, change impact, and freshness of existing evidence. The full suite is reserved for parent integration candidates and independent changes whose risk requires it; it is not the default for every child issue or PR. Tiers narrow scope; they never weaken a required check, and a skipped check is reported as skipped, not as passing.
 
 ## Tiers
 
@@ -15,8 +15,19 @@ Run the cheapest check that can catch a defect at the point where the defect can
 Rules:
 
 - A defect that a tier would catch must not be left for a later tier merely to save time. Move up a tier when the change crosses module boundaries, alters a public contract, or touches code with weak local coverage.
-- Tier 3 is the review gate; do not run it on every save or commit. Tier 4 is conditional; do not run it for changes with no user-visible effect.
-- Record which tiers actually ran, on which candidate, and which checks were skipped or not applicable, with a reason. "Full verification" is not a claim you can make from a checklist.
+- Determine parent/child from the repository's native issue relationship. Do not infer hierarchy from issue numbering, paired work across repositories, milestone, or prose.
+- A parent issue owns shared design and contracts, delivery order, downstream impact tracking, and integration acceptance. A child issue inherits approved parent decisions and checks its own acceptance criteria plus affected dependencies.
+- If a child needs to change a shared contract, stop implementation until the parent records the decision. Identify affected downstream issues and determine which existing evidence becomes stale; rerun only checks invalidated by the changed scope or candidate.
+- Documentation-only children run the relevant documentation/schema/Markdown checks, not the application suite by default. Shared-contract children run contract tests and checks for affected callers/dependencies. Parent integration candidates run the combined checks appropriate to the integrated scope.
+- Tier 3 is not an automatic review gate for every issue or PR. Use it for parent integration candidates and independent changes whose stated risk warrants full coverage. Repository-required branch checks always apply.
+- Tier 4 is conditional; run it for material UI/user-journey changes or explicit acceptance requirements.
+- Reuse passing evidence only when its candidate and relevant scope are unchanged. Record tiers, checks, candidate SHA, evidence reused, and checks skipped/not applicable with reasons. "Full verification" is not a claim you can make from a checklist.
+
+Examples:
+
+- **Documentation child:** validate frontmatter/schema, generated index freshness, and Markdown formatting/lint. Do not run the application suite unless the documentation tooling itself changed.
+- **Shared-contract child:** test the changed contract and affected callers/integration paths. If the approved contract must change, get the parent decision first and identify which downstream evidence is invalidated.
+- **Parent integration candidate:** combine the required checks for the included children and interfaces, then run the repository's full integration tier when its scope or risk calls for it. Do not rerun checks whose evidence remains valid.
 
 ## EditorConfig baseline
 
