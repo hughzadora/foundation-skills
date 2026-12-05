@@ -35,16 +35,16 @@ For substantial work, move through these distinct skills in order. Load one phas
 | 5. First implementation | `foundation-implementation` | Working behavior matching the approved design and scope |
 | 6. Integration and user testing | `foundation-integration-testing` | Integration/browser results, user-journey evidence, and an honest user-test status |
 | 7. Code cleanup | `foundation-refactoring` | Simplified production code, necessary rationale comments, and applicable focused unit tests |
-| 8. Second verification and inspection | `foundation-verification` | Scope-appropriate fresh verification, manual artifact inspection when applicable, independent review when warranted, and remaining limitations |
+| 8. Second verification and inspection | `foundation-verification` | Scope-appropriate verification, applicable artifact inspection, independent review when warranted, and remaining limitations |
 | 9. Pull request | `foundation-pull-request` | A ready-for-review PR with traceable intent, decisions, artifacts, and evidence |
 
 A phase may be skipped only when its skill's entry criteria do not apply. Record `N/A` and the concrete reason in the existing GitHub issue. Never silently skip a phase or claim a skipped check passed.
 
 ## Progress tracking
 
-For multi-step work, build and maintain the harness-native TODO list from the issue's acceptance criteria, actual parent/child relationships, dependencies, and phase gates. Keep it readable to the Owner: mark completed, active, pending, and blocked tasks accurately, with the next action visible. Do not copy the TODO list into a new document or duplicate it in an issue comment.
+Before starting multi-step work, inspect the native issue relationships and derive a harness-native TODO from the acceptance criteria, dependencies, and phase gates. Update it as work starts, completes, or becomes blocked. Keep the next action visible, and reconcile the list with actual commits, PRs, and check results at handoff and before delivery.
 
-Use GitHub's native parent/sub-issue relationship to show which deliverables belong to a parent. Use `blocked-by` only for real execution dependencies; parentage alone does not establish order. The parent issue records shared decisions, integrated scope, and links to its children; each child keeps its own scope and acceptance criteria. GitHub relationships, commits, PRs, and checks remain durable delivery evidence. TODO status is a progress view, not proof of completion.
+Use GitHub parent/sub-issue links for ownership and `blocked-by` only for real execution dependencies; parentage alone does not establish order. Keep a short handoff summary in the parent issue: link completed and remaining child deliverables, identify the current and next item and blockers, and link the latest candidate SHA and verification evidence. Keep detailed acceptance and checks in the owning child. The summary is also the fallback when the host has no native TODO. Do not copy the full TODO into GitHub or create a second tracker. Issue relationships, commits, PRs, and check results are the evidence; TODO status is not proof of completion.
 
 - **Versioning:** when the requested delivery includes a version or release decision for a versioned artifact, consult `foundation-versioning` before final verification so the authoritative version and applicable changelog change are part of the verified candidate and can be reviewed with the PR. If no version or release decision is part of the requested delivery, do not add one solely because the artifact has a version source. Create an annotated version tag only after the accepted change is merged and the exact verified commit is known. This is not a required release process for trivial or unversioned changes.
 
@@ -57,7 +57,7 @@ Foundation's explicit user preferences take precedence where they differ from a 
 ## Handoffs and continuity
 
 - Use the existing GitHub issue as the durable workflow record. For substantial GitHub work, load `foundation-project-operations` to establish the canonical issue and verify its linked branch before implementation.
-- Keep approved decisions, links to artifacts, verification evidence, and material blockers in the issue. Maintain the harness-native TODO list for visible execution progress; do not copy it into another document or duplicate it in the issue. GitHub's native issue relationships, PRs, commits, and checks remain the durable delivery evidence.
+- Keep approved decisions, artifact links, verification evidence, and material blockers in the owning issue. Use the parent handoff summary to link to child evidence without duplicating it.
 - Apply the issue hierarchy and change impact rules in `foundation/references/verification-tiers.md`. Select checks for each bounded issue and candidate; do not repeat a completed parent or sibling suite unless relevant scope, candidate evidence, or required checks changed. Parent integration candidates run the combined verification appropriate to the integrated scope; independent work escalates by risk. Record the candidate SHA, checks run or reused, stale evidence, and skipped checks with reasons. Repository-required checks always apply.
 - When a change alters product behavior, data or API contracts, or architecture boundaries, load `foundation-documentation` and update the owning Markdown, embedded diagrams, and executable contracts in the same change. Judge this from the change itself, not from whether documentation was already edited.
 - Each phase starts from the prior phase's actual artifact and decision record, not a summary invented from memory.
@@ -72,3 +72,5 @@ Foundation's explicit user preferences take precedence where they differ from a 
 ## Small-project escape hatch
 
 A trivial change is allowed to go straight from request to implementation and focused verification. The purpose of the lifecycle is to reduce rework and improve the product, not to add ceremony. If a phase produces no decision, evidence, or risk reduction, do not run it.
+
+Do not create a long lifecycle TODO for a trivial one-pass change. Use the native TODO list for work that has multiple actions, dependencies, phase gates, or a handoff where visible progress reduces coordination cost.

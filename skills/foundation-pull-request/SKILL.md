@@ -11,7 +11,7 @@ Open a PR that allows another engineer or agent to understand and verify the cha
 
 1. Read the GitHub issue, approved intent/blueprint/design, prototype decision, implementation head, testing results, and verification report.
 2. Confirm the final branch contains only the intended task. Inspect staged and unstaged changes. Preserve unrelated work.
-3. Confirm the exact candidate head has passed `foundation-verification` at the tier selected for the issue's actual hierarchy, scope, impact, acceptance criteria, and branch rules. Do not require the full PR tier for every issue. If relevant changes occur after verification, rerun the invalidated checks before opening the PR.
+3. Confirm the exact candidate head has passed the pre-PR gates in `foundation-verification` at the tier selected for the issue's actual hierarchy, scope, impact, acceptance criteria, and branch rules. Record required checks triggered only by a PR as pending and confirm they pass before merge. Do not require the full PR tier for every issue. If relevant changes occur after verification, rerun the invalidated checks for the new head.
 4. Use a focused conventional title: `type(scope): subject`.
 5. Do not create a draft PR unless the user or repository workflow explicitly requires one. Default to ready for review.
 
