@@ -54,7 +54,7 @@ For substantial work, add this compact checklist to the existing GitHub issue. M
 
 Do not create a second tracker, a workflow database, or mandatory documents for each checkbox. Link the actual issue, design HTML, test evidence, and PR.
 
-- **Versioning:** for versioned artifacts, consult `foundation-versioning` before final verification so the authoritative version and changelog change are part of the verified candidate and can be reviewed with the PR. Create an annotated version tag only after the accepted change is merged and the exact verified commit is known. This is not a required release process for trivial or unversioned changes.
+- **Versioning:** when the requested delivery includes a version or release decision for a versioned artifact, consult `foundation-versioning` before final verification so the authoritative version and applicable changelog change are part of the verified candidate and can be reviewed with the PR. If no version or release decision is part of the requested delivery, do not add one solely because the artifact has a version source. Create an annotated version tag only after the accepted change is merged and the exact verified commit is known. This is not a required release process for trivial or unversioned changes.
 
 ## Poteto / pstack integration
 

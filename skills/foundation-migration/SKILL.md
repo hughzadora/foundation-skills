@@ -38,6 +38,8 @@ Verify the tag resolves to the exact recorded source commit with `git rev-parse 
 
 ## 4. Migrate and verify
 
+Before implementing the approved migration, complete the applicable intent, prototype, and design phases from `foundation-workflow`. If migration changes user-visible behavior, interaction, or visual design, obtain Owner approval of the reviewable HTML design before implementing those changes. Record in the issue why any of these phases are not applicable. Inventory and disposition work may continue before these design gates; implementation of affected behavior may not.
+
 Implement only the Owner-approved dispositions. Keep project-specific data and service operations within the approved migration scope. Preserve independent pipelines or contracts only when marked retain or replace in the decision record.
 
 Verify the resulting product against the approved behavior and operational requirements. Run applicable existing checks and exercise migration, data, deployment, and recovery paths. Compare the resulting module boundaries and dependency cycles with the pre-migration inventory. Record exact commands, results, tested commit, and remaining gaps in the issue.

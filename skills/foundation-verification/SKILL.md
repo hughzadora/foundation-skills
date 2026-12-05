@@ -24,4 +24,4 @@ Record the tested commit, commands and results, browser scenarios, accessibility
 
 ## Exit criteria
 
-All required checks pass on the final candidate, the real artifact has been inspected, actionable review findings are resolved or explicitly accepted, and any missing human/user validation is disclosed. Hand off to `foundation-pull-request`.
+All required checks pass on the final candidate, the real artifact has been inspected, and actionable review findings are resolved or explicitly accepted. Disclose missing human or user validation, but do not treat disclosure as satisfying a required gate: if required human inspection, approval, or representative-user evidence is missing, record it as pending and stop final acceptance and handoff to `foundation-pull-request`. Safe independent work may continue when it does not claim the missing gate passed. For non-user-facing work, mark human UI inspection N/A with a reason. Hand off to `foundation-pull-request` only after all required gates are satisfied.
