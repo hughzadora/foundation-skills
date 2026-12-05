@@ -6,9 +6,9 @@
       "name": "Upstream-first engineering",
       "type": "principle",
       "purpose": "Prefer mature upstream frameworks, tools, and native conventions over custom infrastructure.",
-      "url": "https://github.com/hughzadora/foundation-skills",
+      "url": "https://github.com/hughzadora/rill-framework",
       "status": "adopted",
-      "usedIn": ["skills/foundation/SKILL.md"]
+      "usedIn": ["skills/engineering/SKILL.md"]
     },
     {
       "id": "turborepo",

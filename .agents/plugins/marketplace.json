@@ -1,15 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/core/src/plugins/marketplace.schema.json",
-  "name": "foundation-skills",
+  "name": "rill-framework",
   "interface": {
-    "displayName": "Foundation Skills"
+    "displayName": "Rill Framework"
   },
   "plugins": [
     {
-      "name": "foundation-skills",
+      "name": "rill-framework",
       "source": {
         "source": "url",
-        "url": "https://github.com/hughzadora/foundation-skills.git",
+        "url": "https://github.com/hughzadora/rill-framework.git",
         "ref": "main"
       },
       "policy": {

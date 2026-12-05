@@ -1,0 +1,7 @@
+{
+  "name": "@rill-framework/integration-testing",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/integration-testing/SKILL.md"
+  }
+}

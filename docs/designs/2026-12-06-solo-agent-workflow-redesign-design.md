@@ -2,7 +2,7 @@
 
 ## Intent
 
-Optimize Foundation and Foundation Skills for one person delegating end-to-end delivery to an autonomous agent. The user supplies intent and necessary authorization; the agent carries approved work through implementation and delivery without repeatedly spending the feature budget on heavyweight checks or losing approved work at phase boundaries.
+Optimize Rill Framework and Rill Starter for one person delegating end-to-end delivery to an autonomous agent. The user supplies intent and necessary authorization; the agent carries approved work through implementation and delivery without repeatedly spending the feature budget on heavyweight checks or losing approved work at phase boundaries.
 
 ## Goals
 
@@ -10,15 +10,15 @@ Optimize Foundation and Foundation Skills for one person delegating end-to-end d
 - Preserve completed phase artifacts and decisions. A later phase may supersede an earlier artifact only with an explicit reason, recorded decision, and refreshed dependent evidence.
 - Let agents continue approved, reversible work across phases and related issues without waiting for routine user direction. Pause only at genuine product, human-evidence, authorization, or protected-action gates.
 - Distribute Skills only through harness-native plugins and their marketplaces for Claude Code, Codex, and OMP. Each plugin provides the complete Skill set. Keep the repository in a standard layout that third-party tools may discover, but do not offer, document, validate, or support per-Skill installation.
-- Make Foundation Skills a Turborepo repository with a workspace boundary for each Skill, while distributing only complete harness-native plugins.
+- Make Rill Framework a Turborepo repository with a workspace boundary for each Skill, while distributing only complete harness-native plugins.
 - Make project principles, frameworks, and tools discoverable through a structured source catalog and generated documentation index.
 - Track directly reused upstream Skill and configuration files with precise source revisions, license, use sites, and reviewable update proposals.
-- Redesign the Foundation README using the ponytail README's layout and visual rhythm while retaining Foundation's own section order, content, and verified assets.
+- Redesign the Rill Starter README using the ponytail README's layout and visual rhythm while retaining Rill Starter's own section order, content, and verified assets.
 
 ## Non-goals
 
 - Add a workflow service, a second task database, an application runtime dependency, or a custom project generator.
-- Reproduce ponytail branding, claims, badges, screenshots, community links, or copy as Foundation facts.
+- Reproduce ponytail branding, claims, badges, screenshots, community links, or copy as Rill Starter facts.
 - Offer or support individual Skill installation. Users may independently copy a `SKILL.md` or use third-party tools; this project makes no promise or provision for those actions. This explicitly removes the old README's individual install examples and supersedes the matching per-Skill Skills CLI installation clause in #2; only full harness-plugin/marketplace instructions remain supported.
 - Add independent npm publication for every Skill or move Skills out of paths required by current plugin hosts.
 - Claim that local routing/state checks prove automatic Skill invocation by a host runtime.
@@ -26,13 +26,13 @@ Optimize Foundation and Foundation Skills for one person delegating end-to-end d
 
 ## Constraints and observed state
 
-- Foundation already provides `verify:fast`, `verify:affected`, `verify`, and conditional `test:e2e`; the workflow should select these existing checks by phase, issue relationships, change impact, and required branch checks.
-- Foundation Skills currently stores Skills at `skills/<name>/SKILL.md`, has root Bun workspace/Turbo configuration, one repository-level plugin setup for several hosts, and an `upstream.json` catalog plus Renovate tracking for two adopted Skill sources.
+- Rill Starter already provides `verify:fast`, `verify:affected`, `verify`, and conditional `test:e2e`; the workflow should select these existing checks by phase, issue relationships, change impact, and required branch checks.
+- Rill Framework currently stores Skills at `skills/<name>/SKILL.md`, has root Bun workspace/Turbo configuration, one repository-level plugin setup for several hosts, and an `upstream.json` catalog plus Renovate tracking for two adopted Skill sources.
 - Claude Code, Codex, and OMP plugins rely on compatible root `skills/` discovery conventions. OMP only discovers the immediate `skills/<name>/SKILL.md` layout. Moving Skills into `packages/` risks breaking discovery. A per-Skill workspace package can instead add a `package.json` inside each existing `skills/<name>/` directory and include `skills/*` as root workspaces. Third-party CLI discovery is outside this project's supported distribution and is not validated.
 - Skills issue #2 has implementation history but lacks independently verifiable same-session host invocation, human-gate pause, and resume evidence. Prior model-evaluation output is not sufficient as retained trace evidence. Its acceptance also includes migration inventory/Owner disposition, verified rollback before destructive migration, normal-phase handoff, issue-backed resume state, and README distribution instructions; preserve these requirements except the superseded per-Skill CLI install clause.
-- Foundation issue #10 has open PR #21 with verification against its previous README scope. Reworking its layout invalidates the previous heading, screenshot, and layout evidence and requires fresh review.
-- Foundation issue #4 has versioning implementation evidence; the annotated `v0.1.0` tag is a separate post-merge action and is not authorized by this design.
-- Foundation Skills has user-owned uncommitted changes to README distribution guidance, autonomous phase progression, phase-scoped verification, plugin/manifests, workspace/Turbo setup, upstream catalog, Renovate rules, documentation, and eval fixtures. Treat the full working tree at design approval as protected input; do not overwrite or silently absorb it. First inventory and classify every modified and untracked path, then record the explicit delivery set before committing or restructuring. Exclude unrelated shell/editor configuration from project delivery.
+- Rill Starter issue #10 has open PR #21 with verification against its previous README scope. Reworking its layout invalidates the previous heading, screenshot, and layout evidence and requires fresh review.
+- Rill Starter issue #4 has versioning implementation evidence; the annotated `v0.1.0` tag is a separate post-merge action and is not authorized by this design.
+- Rill Framework has user-owned uncommitted changes to README distribution guidance, autonomous phase progression, phase-scoped verification, plugin/manifests, workspace/Turbo setup, upstream catalog, Renovate rules, documentation, and eval fixtures. Treat the full working tree at design approval as protected input; do not overwrite or silently absorb it. First inventory and classify every modified and untracked path, then record the explicit delivery set before committing or restructuring. Exclude unrelated shell/editor configuration from project delivery.
 - The ponytail repository declares MIT. This design uses its visual organization as reference and does not copy its branding or project-specific content. Any copied code or text must retain applicable attribution and license notices.
 
 ## Approaches considered
@@ -72,21 +72,21 @@ Optimize Foundation and Foundation Skills for one person delegating end-to-end d
 - Keep #2 open until all retained deterministic acceptance and real-host runtime evidence pass. Track both sets of criteria in #2 and the single parent #20; do not create a separate runtime-evidence Issue. Any later proposal to split this ownership requires a recorded owner decision first. The old requirement for a bounded E2E is superseded only as to using model-generated expected prose or unretained grader output as evidence; actual retained host invocation, gate pause, and resume evidence remains required.
 - Before promising a runtime-evidence test, determine whether the target host can emit a retained, machine-readable tool-invocation trace without a model call. If proof requires a model-backed run, obtain explicit cost authorization first, cap the run, retain traces, and distinguish agent runs from grader votes. No additional paid evaluation is implicitly authorized here.
 
-### Foundation README
+### Rill Starter README
 
-- Re-scope Foundation #10 and its open PR #21 to the ponytail-inspired layout and visual rhythm, preserving Foundation's own section order, claims, wording, links, and real assets (currently no README screenshots or illustrative images are present).
+- Re-scope Rill Starter #10 and its open PR #21 to the ponytail-inspired layout and visual rhythm, preserving Rill Starter's own section order, claims, wording, links, and real assets (currently no README screenshots or illustrative images are present).
 - Reuse only real status indicators and content. Keep the existing replacement/placeholder policy for template consumers. Do not add fabricated screenshots, benchmarks, badges, sponsors, or community claims.
 - Re-run GitHub rendering and link checks at representative desktop and mobile widths against the final pinned candidate. Treat previous layout/render evidence as stale after the redesign.
 
 ### GitHub tracking and delivery
 
-- Use Foundation Skills #20 as the single coordinating Issue and retain the existing #2, Foundation #10, and Foundation #4 as its native sub-issues. Keep the runtime trace criterion in the parent checklist instead of opening another Issue. Do not create additional child workstreams unless the user later approves a real execution dependency.
-- Keep Foundation #10 as its own portal issue and #4 as its own versioning issue. Record that the version tag remains a post-merge, explicitly authorized action.
+- Use Rill Framework #20 as the single coordinating Issue and retain the existing #2, Rill Starter #10, and Rill Starter #4 as its native sub-issues. Keep the runtime trace criterion in the parent checklist instead of opening another Issue. Do not create additional child workstreams unless the user later approves a real execution dependency.
+- Keep Rill Starter #10 as its own portal issue and #4 as its own versioning issue. Record that the version tag remains a post-merge, explicitly authorized action.
 - Preserve the existing uncommitted Skills changes as a distinct, reviewable delivery before structural refactoring; do not overwrite or silently absorb unrelated user work.
 
 ## Builder calls
 
-- The user selected: re-scope #10 rather than merge old PR #21 first; one Skill per workspace package; harness-native plugins and marketplaces as the only supported distribution, with every plugin installing the full Skill set; keep deterministic and runtime-host acceptance together under #2/#20; ponytail layout and visual rhythm only; structured generated catalogs; and upstream tracking for directly reused configuration. Foundation Skills #20 already exists as the single parent.
+- The user selected: re-scope #10 rather than merge old PR #21 first; one Skill per workspace package; harness-native plugins and marketplaces as the only supported distribution, with every plugin installing the full Skill set; keep deterministic and runtime-host acceptance together under #2/#20; ponytail layout and visual rhythm only; structured generated catalogs; and upstream tracking for directly reused configuration. Rill Framework #20 already exists as the single parent.
 - Implementation call: represent each Skill as a workspace package in its existing `skills/<name>/` directory. This preserves host discovery while meeting package-level Turbo scheduling.
 - Implementation call: use the existing verification scripts and issue hierarchy instead of introducing a new CI service or per-phase full-suite runs.
 - Implementation call: first inventory every modified and untracked path. Preserve all user work, and only create commits from an explicitly classified, reviewed set of project files.
@@ -98,7 +98,7 @@ The Owner approved renaming both repositories and their technical identifiers un
 
 - **Rill Framework**: repository slug `rill-framework`; the agent project-development framework and design, distributed as a complete native plugin/marketplace named `rill-framework`.
 - **Rill Starter**: repository slug `rill-starter`; the web template driven by the Skills framework, with its root package and generated application identity renamed to `rill-starter` / Rill Starter.
-- Rename all `foundation-*` Skill IDs and directories to their capability short names (`foundation-workflow` → `workflow`, `foundation-project-portal` → `project-portal`, and so on). Rename the existing `foundation` principles Skill to `engineering`. Keep `brainstorming` and `grilling` as-is.
+- Rename all `foundation-*` Skill IDs and directories to their capability short names (`foundation-workflow` → `workflow`, `foundation-project-portal` → `project-portal`, and so on). Rename the existing `foundation` principles Skill to `engineering`. Keep `brainstorming` and `grilling` as-is. The resulting 19 IDs are `engineering`, `workflow`, `intent`, `blueprint`, `prototype`, `design`, `implementation`, `integration-testing`, `refactoring`, `verification`, `pull-request`, `quick-change`, `migration`, `versioning`, `project-operations`, `project-portal`, `documentation`, `brainstorming`, and `grilling`.
 - Rename Skill workspace packages to `@rill-framework/<short-name>`. Use the Rill Framework name for plugin/marketplace identities and update catalog/upstream paths, manifests, docs, links, and evaluation fixtures.
 - Do not publish legacy Skill-ID or plugin-name aliases. GitHub's old repository URL redirects are relied upon after the explicit repository rename; cross-repository links must be updated to the new URLs.
 - State the reciprocal dogfooding relationship: the ongoing Rill Starter development uses Rill Framework; Rill Framework uses real Starter development feedback to improve. Consumers can use Rill Starter without installing Rill Framework.

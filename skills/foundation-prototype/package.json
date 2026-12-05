@@ -1,7 +1,0 @@
-{
-  "name": "@foundation-skills/foundation-prototype",
-  "private": true,
-  "scripts": {
-    "lint": "bun run --cwd ../.. lint:markdown -- skills/foundation-prototype/SKILL.md"
-  }
-}

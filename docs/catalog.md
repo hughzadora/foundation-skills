@@ -6,7 +6,7 @@
 
 | Name | Purpose | Status | Upstream | Used in |
 | --- | --- | --- | --- | --- |
-| Upstream-first engineering | Prefer mature upstream frameworks, tools, and native conventions over custom infrastructure. | adopted | [source](https://github.com/hughzadora/foundation-skills) | `skills/foundation/SKILL.md` |
+| Upstream-first engineering | Prefer mature upstream frameworks, tools, and native conventions over custom infrastructure. | adopted | [source](https://github.com/hughzadora/rill-framework) | `skills/engineering/SKILL.md` |
 
 ## Framework
 

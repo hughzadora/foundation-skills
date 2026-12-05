@@ -1,15 +1,15 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "foundation-skills",
-  "description": "Portable engineering principles and lifecycle skills built on mature upstream tools.",
+  "name": "rill-framework",
+  "description": "An agent project-development framework and design built on mature upstream tools.",
   "owner": {
-    "name": "Foundation Skills contributors",
-    "url": "https://github.com/hughzadora/foundation-skills"
+    "name": "Rill Framework contributors",
+    "url": "https://github.com/hughzadora/rill-framework"
   },
   "plugins": [
     {
-      "name": "foundation-skills",
-      "description": "A portable engineering workflow with optional Claude Code integration.",
+      "name": "rill-framework",
+      "description": "An agent project-development framework with portable lifecycle skills.",
       "source": "./",
       "category": "productivity"
     }

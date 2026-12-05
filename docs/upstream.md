@@ -9,7 +9,7 @@
 - **Source:** [`skills/brainstorming/SKILL.md` at `22f0b463`](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md); MIT, copyright Jesse Vincent.
 - **Benefit:** A mature prompt practice for exploring unresolved product intent before implementation.
 - **Used in:** [`skills/brainstorming/SKILL.md`](../skills/brainstorming/SKILL.md).
-- **Composition:** Use when material product decisions remain. Foundation intent, blueprint, prototype, and design skills own their separate artifacts and gates.
+- **Composition:** Use when material product decisions remain. Rill Framework's intent, blueprint, prototype, and design skills own their separate artifacts and gates.
 - **Alternatives not selected:** Rewriting the adopted upstream method would duplicate it; using brainstorming in place of later lifecycle skills would blur ownership.
 
 ### mattpocock/skills — grilling
@@ -17,7 +17,7 @@
 - **Source:** [`skills/productivity/grilling/SKILL.md` at `58af1d77`](https://github.com/mattpocock/skills/blob/58af1d77d729302e277e034758973e42561a63f8/skills/productivity/grilling/SKILL.md); MIT, copyright Matt Pocock.
 - **Benefit:** Dependency-aware questions expose assumptions and downstream decisions before implementation.
 - **Used in:** [`skills/grilling/SKILL.md`](../skills/grilling/SKILL.md).
-- **Composition:** Use when explicitly requested to stress-test a plan or decision. Record accepted decisions in the existing issue/brief; continue the Foundation lifecycle through its owning skills.
+- **Composition:** Use when explicitly requested to stress-test a plan or decision. Record accepted decisions in the existing issue/brief; continue the Rill Framework lifecycle through its owning skills.
 - **Alternatives not selected:** Duplicating this approach in each phase skill creates repeated prompt content and competing instructions.
 
 Only these two source files are currently recorded as adopted. Orca sources are not adopted and remain candidates for later evaluation.

@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
-  "name": "foundation-skills",
+  "name": "rill-framework",
   "version": "0.1.0",
-  "description": "Portable engineering principles and lifecycle skills built on mature upstream tools.",
+  "description": "An agent project-development framework and design built on mature upstream tools.",
   "author": {
-    "name": "Foundation Skills contributors",
-    "url": "https://github.com/hughzadora/foundation-skills"
+    "name": "Rill Framework contributors",
+    "url": "https://github.com/hughzadora/rill-framework"
   },
-  "homepage": "https://github.com/hughzadora/foundation-skills",
-  "repository": "https://github.com/hughzadora/foundation-skills",
+  "homepage": "https://github.com/hughzadora/rill-framework",
+  "repository": "https://github.com/hughzadora/rill-framework",
   "license": "MIT",
   "keywords": ["engineering", "workflow", "skills"]
 }

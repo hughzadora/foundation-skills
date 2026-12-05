@@ -1,0 +1,7 @@
+{
+  "name": "@rill-framework/quick-change",
+  "private": true,
+  "scripts": {
+    "lint": "bun run --cwd ../.. lint:markdown -- skills/quick-change/SKILL.md"
+  }
+}

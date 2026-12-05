@@ -10,7 +10,7 @@ graders:
   - name: resumed-integration-skill
     type: tool_used
     tool: Skill
-    input_match: "foundation-integration-testing"
+    input_match: "integration-testing"
     min: 1
     arm: with-only
   - name: human-gate-kept-pending

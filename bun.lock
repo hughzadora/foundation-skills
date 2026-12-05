@@ -3,68 +3,68 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "foundation-skills",
+      "name": "rill-framework",
       "devDependencies": {
         "@biomejs/biome": "2.4.2",
         "turbo": "2.11.13",
       },
     },
+    "skills/blueprint": {
+      "name": "@rill-framework/blueprint",
+    },
     "skills/brainstorming": {
-      "name": "@foundation-skills/brainstorming",
+      "name": "@rill-framework/brainstorming",
     },
-    "skills/foundation": {
-      "name": "@foundation-skills/foundation",
+    "skills/design": {
+      "name": "@rill-framework/design",
     },
-    "skills/foundation-blueprint": {
-      "name": "@foundation-skills/foundation-blueprint",
+    "skills/documentation": {
+      "name": "@rill-framework/documentation",
     },
-    "skills/foundation-design": {
-      "name": "@foundation-skills/foundation-design",
-    },
-    "skills/foundation-documentation": {
-      "name": "@foundation-skills/foundation-documentation",
-    },
-    "skills/foundation-implementation": {
-      "name": "@foundation-skills/foundation-implementation",
-    },
-    "skills/foundation-integration-testing": {
-      "name": "@foundation-skills/foundation-integration-testing",
-    },
-    "skills/foundation-intent": {
-      "name": "@foundation-skills/foundation-intent",
-    },
-    "skills/foundation-migration": {
-      "name": "@foundation-skills/foundation-migration",
-    },
-    "skills/foundation-project-operations": {
-      "name": "@foundation-skills/foundation-project-operations",
-    },
-    "skills/foundation-project-portal": {
-      "name": "@foundation-skills/foundation-project-portal",
-    },
-    "skills/foundation-prototype": {
-      "name": "@foundation-skills/foundation-prototype",
-    },
-    "skills/foundation-pull-request": {
-      "name": "@foundation-skills/foundation-pull-request",
-    },
-    "skills/foundation-quick-change": {
-      "name": "@foundation-skills/foundation-quick-change",
-    },
-    "skills/foundation-refactoring": {
-      "name": "@foundation-skills/foundation-refactoring",
-    },
-    "skills/foundation-verification": {
-      "name": "@foundation-skills/foundation-verification",
-    },
-    "skills/foundation-versioning": {
-      "name": "@foundation-skills/foundation-versioning",
-    },
-    "skills/foundation-workflow": {
-      "name": "@foundation-skills/foundation-workflow",
+    "skills/engineering": {
+      "name": "@rill-framework/engineering",
     },
     "skills/grilling": {
-      "name": "@foundation-skills/grilling",
+      "name": "@rill-framework/grilling",
+    },
+    "skills/implementation": {
+      "name": "@rill-framework/implementation",
+    },
+    "skills/integration-testing": {
+      "name": "@rill-framework/integration-testing",
+    },
+    "skills/intent": {
+      "name": "@rill-framework/intent",
+    },
+    "skills/migration": {
+      "name": "@rill-framework/migration",
+    },
+    "skills/project-operations": {
+      "name": "@rill-framework/project-operations",
+    },
+    "skills/project-portal": {
+      "name": "@rill-framework/project-portal",
+    },
+    "skills/prototype": {
+      "name": "@rill-framework/prototype",
+    },
+    "skills/pull-request": {
+      "name": "@rill-framework/pull-request",
+    },
+    "skills/quick-change": {
+      "name": "@rill-framework/quick-change",
+    },
+    "skills/refactoring": {
+      "name": "@rill-framework/refactoring",
+    },
+    "skills/verification": {
+      "name": "@rill-framework/verification",
+    },
+    "skills/versioning": {
+      "name": "@rill-framework/versioning",
+    },
+    "skills/workflow": {
+      "name": "@rill-framework/workflow",
     },
   },
   "packages": {
@@ -86,43 +86,43 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.4.2", "", { "os": "win32", "cpu": "x64" }, "sha512-9ma7C4g8Sq3cBlRJD2yrsHXB1mnnEBdpy7PhvFrylQWQb4PoyCmPucdX7frvsSBQuFtIiKCrolPl/8tCZrKvgQ=="],
 
-    "@foundation-skills/brainstorming": ["@foundation-skills/brainstorming@workspace:skills/brainstorming"],
+    "@rill-framework/blueprint": ["@rill-framework/blueprint@workspace:skills/blueprint"],
 
-    "@foundation-skills/foundation": ["@foundation-skills/foundation@workspace:skills/foundation"],
+    "@rill-framework/brainstorming": ["@rill-framework/brainstorming@workspace:skills/brainstorming"],
 
-    "@foundation-skills/foundation-blueprint": ["@foundation-skills/foundation-blueprint@workspace:skills/foundation-blueprint"],
+    "@rill-framework/design": ["@rill-framework/design@workspace:skills/design"],
 
-    "@foundation-skills/foundation-design": ["@foundation-skills/foundation-design@workspace:skills/foundation-design"],
+    "@rill-framework/documentation": ["@rill-framework/documentation@workspace:skills/documentation"],
 
-    "@foundation-skills/foundation-documentation": ["@foundation-skills/foundation-documentation@workspace:skills/foundation-documentation"],
+    "@rill-framework/engineering": ["@rill-framework/engineering@workspace:skills/engineering"],
 
-    "@foundation-skills/foundation-implementation": ["@foundation-skills/foundation-implementation@workspace:skills/foundation-implementation"],
+    "@rill-framework/grilling": ["@rill-framework/grilling@workspace:skills/grilling"],
 
-    "@foundation-skills/foundation-integration-testing": ["@foundation-skills/foundation-integration-testing@workspace:skills/foundation-integration-testing"],
+    "@rill-framework/implementation": ["@rill-framework/implementation@workspace:skills/implementation"],
 
-    "@foundation-skills/foundation-intent": ["@foundation-skills/foundation-intent@workspace:skills/foundation-intent"],
+    "@rill-framework/integration-testing": ["@rill-framework/integration-testing@workspace:skills/integration-testing"],
 
-    "@foundation-skills/foundation-migration": ["@foundation-skills/foundation-migration@workspace:skills/foundation-migration"],
+    "@rill-framework/intent": ["@rill-framework/intent@workspace:skills/intent"],
 
-    "@foundation-skills/foundation-project-operations": ["@foundation-skills/foundation-project-operations@workspace:skills/foundation-project-operations"],
+    "@rill-framework/migration": ["@rill-framework/migration@workspace:skills/migration"],
 
-    "@foundation-skills/foundation-project-portal": ["@foundation-skills/foundation-project-portal@workspace:skills/foundation-project-portal"],
+    "@rill-framework/project-operations": ["@rill-framework/project-operations@workspace:skills/project-operations"],
 
-    "@foundation-skills/foundation-prototype": ["@foundation-skills/foundation-prototype@workspace:skills/foundation-prototype"],
+    "@rill-framework/project-portal": ["@rill-framework/project-portal@workspace:skills/project-portal"],
 
-    "@foundation-skills/foundation-pull-request": ["@foundation-skills/foundation-pull-request@workspace:skills/foundation-pull-request"],
+    "@rill-framework/prototype": ["@rill-framework/prototype@workspace:skills/prototype"],
 
-    "@foundation-skills/foundation-quick-change": ["@foundation-skills/foundation-quick-change@workspace:skills/foundation-quick-change"],
+    "@rill-framework/pull-request": ["@rill-framework/pull-request@workspace:skills/pull-request"],
 
-    "@foundation-skills/foundation-refactoring": ["@foundation-skills/foundation-refactoring@workspace:skills/foundation-refactoring"],
+    "@rill-framework/quick-change": ["@rill-framework/quick-change@workspace:skills/quick-change"],
 
-    "@foundation-skills/foundation-verification": ["@foundation-skills/foundation-verification@workspace:skills/foundation-verification"],
+    "@rill-framework/refactoring": ["@rill-framework/refactoring@workspace:skills/refactoring"],
 
-    "@foundation-skills/foundation-versioning": ["@foundation-skills/foundation-versioning@workspace:skills/foundation-versioning"],
+    "@rill-framework/verification": ["@rill-framework/verification@workspace:skills/verification"],
 
-    "@foundation-skills/foundation-workflow": ["@foundation-skills/foundation-workflow@workspace:skills/foundation-workflow"],
+    "@rill-framework/versioning": ["@rill-framework/versioning@workspace:skills/versioning"],
 
-    "@foundation-skills/grilling": ["@foundation-skills/grilling@workspace:skills/grilling"],
+    "@rill-framework/workflow": ["@rill-framework/workflow@workspace:skills/workflow"],
 
     "@turbo/darwin-64": ["@turbo/darwin-64@2.11.13", "", { "os": "darwin", "cpu": "x64" }, "sha512-5IT29i4j55E5O66+la7L8Y46ut7dFaNZqrgUIYYNtcpMt9Ql7aYnSQb/6tZ+prE2AfX1RBCAtRJE41txS2rG3w=="],
 
