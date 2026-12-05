@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "foundation-skills",
+  "version": "0.1.0",
+  "description": "Portable engineering principles and lifecycle skills built on mature upstream tools.",
+  "license": "MIT",
+  "repository": "https://github.com/hughzadora/foundation-skills"
+}

@@ -46,38 +46,31 @@ Each phase skill owns a different part of the lifecycle. The workflow skill only
 
 ## Install
 
-Install the complete Foundation workflow into the agents supported by the Skills CLI:
+Foundation Skills is distributed through native Claude Code, Codex, and OMP plugins and their marketplaces. Each plugin installs the complete Skill set from this repository.
+
+### Claude Code
 
 ```sh
-npx skills add hughzadora/foundation-skills \
-  --skill foundation \
-  --skill foundation-workflow \
-  --skill foundation-migration \
-  --skill foundation-versioning \
-  --skill foundation-project-operations \
-  --skill foundation-documentation \
-  --skill foundation-project-portal \
-  --skill foundation-intent \
-  --skill brainstorming \
-  --skill grilling \
-  --skill foundation-blueprint \
-  --skill foundation-prototype \
-  --skill foundation-design \
-  --skill foundation-implementation \
-  --skill foundation-integration-testing \
-  --skill foundation-refactoring \
-  --skill foundation-verification \
-  --skill foundation-pull-request \
-  --skill foundation-quick-change
+/plugin marketplace add hughzadora/foundation-skills
+/plugin install foundation-skills@foundation-skills
 ```
 
-Install only the engineering preference layer:
+### Codex
 
 ```sh
-npx skills add hughzadora/foundation-skills --skill foundation
+codex plugin marketplace add hughzadora/foundation-skills --ref main
 ```
 
-The Skills CLI supports multiple agent clients. Choose the target agents during installation or use its agent-selection options. Skills are separate files and can be installed individually. The full workflow is optional; existing projects can adopt only the phases they need.
+Then open `/plugins` in Codex, select the Foundation Skills marketplace, and install the plugin from its listing.
+
+### Oh My Pi (OMP)
+
+In an OMP session, add the GitHub marketplace and install the complete plugin:
+
+```text
+/marketplace add hughzadora/foundation-skills
+/plugin install foundation-skills@foundation-skills
+```
 
 ## Relationship to Foundation
 

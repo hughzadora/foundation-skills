@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/upstream\\.json$/"],
+      "matchStrings": [
+        "\\{\\\"repo\\\":\\\"(?<depName>obra/superpowers|mattpocock/skills)\\\",\\\"path\\\":\\\"[^\\\"]+\\\",\\\"ref\\\":\\\"main\\\",\\\"sha\\\":\\\"(?<currentDigest>[a-f0-9]{40})\\\""
+      ],
+      "packageNameTemplate": "https://github.com/{{{depName}}}",
+      "datasourceTemplate": "git-refs"
+    }
+  ]
+}

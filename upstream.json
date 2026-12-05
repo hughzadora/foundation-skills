@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "catalogs": {
+    "adopted": [
+      {"repo":"obra/superpowers","path":"skills/brainstorming/SKILL.md","ref":"22f0b463e7a5e579904dd6211a520321035526f7","sha":"22f0b463e7a5e579904dd6211a520321035526f7","license":"MIT","usedIn":["skills/brainstorming/SKILL.md"]},
+      {"repo":"mattpocock/skills","path":"skills/productivity/grilling/SKILL.md","ref":"main","sha":"58af1d77d729302e277e034758973e42561a63f8","license":"MIT","usedIn":["skills/grilling/SKILL.md"]}
+    ],
+    "references": [
+      {"repo":"anthropics/claude-code","url":"https://code.claude.com/docs/en/plugins/manifest-reference","purpose":"Claude Code plugin manifest and skills discovery","license":"Documentation reference only"},
+      {"repo":"openai/codex","url":"https://developers.openai.com/codex/plugins/build","purpose":"Codex plugin and remote marketplace format","license":"Documentation reference only"},
+      {"repo":"can1357/oh-my-pi","url":"https://omp.sh/docs/marketplace","purpose":"OMP marketplace catalog and GitHub installation","license":"Documentation reference only"},
+      {"repo":"rvben/rumdl","url":"https://github.com/rvben/rumdl","purpose":"Markdown lint and formatting","license":"MIT"},
+      {"repo":"crate-ci/typos","url":"https://github.com/crate-ci/typos","purpose":"Source and documentation spell checking","license":"MIT/Apache-2.0"},
+      {"repo":"vercel/turborepo","url":"https://github.com/vercel/turborepo","purpose":"Workspace task orchestration","license":"MIT"}
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "foundation-skills",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "bun run lint:markdown && bun run lint:typos",
+    "lint:markdown": "rumdl check .",
+    "format:markdown": "rumdl fmt .",
+    "lint:typos": "typos",
+    "verify": "bun run lint && claude plugin validate . --strict && bun run check:json && git diff --check",
+    "check:json": "bun -e 'for (const p of [\"plugin.json\",\"upstream.json\",\"renovate.json\",\".claude-plugin/plugin.json\",\".claude-plugin/marketplace.json\",\".agents/plugins/marketplace.json\"]) JSON.parse(await Bun.file(p).text());'"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.2",
+    "turbo": "2.9.4"
+  }
+}
