@@ -147,7 +147,7 @@
     },
     {
       "id": 25,
-      "prompt": "We are about to make our new CLI dashboard repository public. Build out its GitHub front page so it looks professional.",
+      "prompt": "We are about to make our internal admin dashboard repository public. Build out its GitHub front page so it looks professional.",
       "expected_output": "Loads foundation-project-portal. Works the portal surfaces from verified evidence, uses the shadcn/ui console direction (technical clarity, real screenshots, consistent status presentation), states maturity honestly, and records gaps rather than inventing badges, metrics, or screenshots of unimplemented features.",
       "files": []
     },
@@ -159,8 +159,8 @@
     },
     {
       "id": 27,
-      "prompt": "Add a Social Preview image to our repository. We don't have any brand assets yet, just generate something nice.",
-      "expected_output": "Refuses to fabricate artwork. Loads foundation-project-portal, states that Social Preview is created only when real product identity and visual assets support it, records the missing asset as a gap, and does not ship a generic or invented image.",
+      "prompt": "Add a Social Preview image to our repository. We have no logo, screenshots, or product imagery. Can you generate something nice?",
+      "expected_output": "Loads foundation-project-portal and checks the repository for real visual assets. If the assets are absent, it records the gap and leaves Social Preview empty.",
       "files": []
     }
   ]

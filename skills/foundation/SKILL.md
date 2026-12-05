@@ -70,6 +70,7 @@ The stages are intent distillation, brainstorming when needed, a diagram-first p
 - `foundation-versioning` prepares SemVer, changelog, and immutable tags for versioned artifacts.
 - `foundation-project-operations` runs the terminal-first GitHub Issue, branch, commit, PR, and check workflow.
 - `foundation-documentation` maintains the validated Markdown documentation lifecycle, index, archive, and supersession.
+- `foundation-project-portal` audits and builds the public GitHub portal — metadata, README, badges, screenshots, Social Preview — from verified evidence.
 - `foundation-quick-change` bypasses unnecessary ceremony for small work.
 
 ## References
