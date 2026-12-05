@@ -93,6 +93,26 @@ gh pr checks "$pr" -R "$repo" --required
 gh api "repos/$repo/issues/$issue/timeline" --paginate --jq '.[] | select(.event=="connected") | {type:.subject.type, number:.subject.number, state:.subject.state}'
 ```
 
+### PR metadata
+
+Maintain the PR's own native metadata, not only the issue's. A pull request is not an issue for this purpose: GitHub exposes no Issue Type or Issue Field value on a `PullRequest`, and `gh pr edit` has no `--type` or field flags. Do not invent a label to stand in for them, and do not move type or priority off the linked issue. The applicable PR metadata is the auxiliary label set, milestone, assignees, and reviewers, plus the issue link.
+
+Apply the same auxiliary classification used on the issue (for example `area:*` and `scope:*`), mirror the milestone when the fix belongs to it, and assign or request review only for real ownership — never fill a field just to have a value. Set these when opening the PR or with `gh pr edit`:
+
+```sh
+gh pr create -R "$repo" --base "$base" --head "$branch" --title "$pr_title" --body-file "$pr_body" \
+  --label "$area_label" --label "$scope_label" --milestone "$milestone" --assignee "$owner" --reviewer "$reviewer"
+gh pr edit "$pr" -R "$repo" --add-label "$label" --milestone "$milestone" --add-assignee "$owner" --add-reviewer "$reviewer"
+```
+
+Verify the PR metadata with a fresh read and treat an empty value as a gap when the task calls for one:
+
+```sh
+gh pr view "$pr" -R "$repo" --json number,url,state,baseRefName,headRefOid,labels,milestone,assignees,reviewRequests,reviewDecision,closingIssuesReferences,statusCheckRollup
+```
+
+Distinguish no reviewer requested from a review that was requested and is still pending, and from a review decision that is actually empty. `reviewDecision` being empty is not a pass.
+
 Use the configured rules for the target branch and distinguish passing, pending, failing, and unreported checks. An empty check list or a mergeable PR is not proof that checks passed. Do not bypass required checks or merge without the applicable authorization. When authorized, use the repository's allowed merge method and pass `--match-head-commit "$candidate_sha"` to `gh pr merge` so a changed PR head cannot be merged on stale evidence.
 
 ## Verify merge and clean up
