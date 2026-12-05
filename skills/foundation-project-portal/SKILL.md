@@ -12,7 +12,7 @@ The repository page helps visitors evaluate the project and get started. Link to
 - **Audit:** report concrete defects such as stale screenshots, unverifiable badges, broken links or commands, inflated claims, missing license or security reporting, and README content that duplicates or contradicts the canonical docs. Leave repository files and settings unchanged.
 - **Create:** build or rebuild the portal from verified evidence. Trace every claim to the repository, its published artifacts, or a recorded release.
 
-Omit unverified metrics, screenshots, badges, release status, and features. Record the missing evidence as a gap.
+Omit unverified metrics, release claims, and features. Exclude decorative badge walls, mockups of unimplemented screens, placeholder homepage URLs, and keyword-stuffed topics. Keep security reporting private and direct disclosures to the verified reporting channel. Record missing evidence as a gap.
 
 ## Portal surfaces
 
@@ -50,7 +50,7 @@ Choose the direction that matches the product and use its own identity.
 - Use current screenshots of the actual interface with readable data.
 - State version, maturity, and supported platforms plainly.
 
-Use short paragraphs and meaningful badges. Omit fabricated stars, downloads, contributor counts, and activity indicators. Use the project's own branding and state affiliations only when verified.
+Use short paragraphs and meaningful badges. Omit fabricated stars, downloads, contributor counts, and activity indicators. Use the project's own branding. Avoid copying another project's branding or implying an affiliation. Reserve production-ready claims for projects with supporting evidence.
 
 ## Maturity
 
@@ -68,7 +68,7 @@ Inspect the repository for its existing logo, screenshots, and product imagery. 
 
 GitHub accepts PNG, JPG, or GIF files under 1 MB. GitHub recommends at least 640×320 pixels and 1280×640 for best display. Transparent PNG is supported. A solid background is a practical default when contrast on different backgrounds is uncertain. Use the project's verified name and identity.
 
-A repository maintainer uploads the image in GitHub **Settings → Social preview**. GitHub has no documented CLI or public API upload method. Deliver the artwork and upload instructions when manual upload is pending, and record that verification remains pending. After upload, verify the rendered result.
+A repository maintainer uploads the image in GitHub **Settings → Social preview → Edit**. GitHub supports uploads to public repositories and to private repositories that previously hosted an uploaded preview. GitHub has no documented CLI or public API upload method. Deliver the artwork and upload instructions when manual upload is pending. Verify the rendered result after upload.
 
 ## Quality checklist
 
@@ -90,4 +90,4 @@ Keep the value proposition, first-use path, and a short architecture overview in
 
 ## Delivery
 
-Verify the rendered repository page and record the audit findings or delivery evidence in the existing GitHub issue. If there is no issue, use the PR or response. Include working links, rendered images and layout checks, Social Preview status, and any gap that remains.
+Verify the rendered repository page. Record findings or delivery evidence in the existing GitHub issue when authorized, or in the PR or response. Include link, image, and layout checks, Social Preview status, and any remaining gaps.

@@ -13,6 +13,8 @@ This skill routes work. It does not contain the detailed instructions for each p
 - **Substantial change:** new product behavior, meaningful UI/UX work, multiple modules, uncertain design, or work whose failure would materially affect users. Use the staged workflow below.
 - **Bug fix or maintenance:** use the smallest applicable path. A behavior-preserving refactor uses `foundation-refactoring`; a defect uses focused reproduction, correction, and `foundation-verification`. Do not force a new-feature lifecycle onto maintenance.
 
+For work to prepare or audit a public GitHub repository page, also load `foundation-project-portal`. It covers repository metadata, README, badges, screenshots, and Social Preview.
+
 If uncertain, choose the smaller process that still proves the outcome.
 
 ## Choose the project entry path
@@ -70,7 +72,6 @@ Foundation's explicit user preferences take precedence where they differ from a 
 - Keep the phase checklist, approved decisions, links to temporary artifacts, verification evidence, and blockers in that issue. Do not create a second task database or a pile of mandatory documents.
 - Apply tiered verification: fast local checks while editing, affected-scope checks after a coherent change, the full PR tier before review, and the browser tier only for material UI/user-journey changes or explicit acceptance criteria. Record which tiers ran and which were skipped or not applicable; the `foundation` skill's `references/verification-tiers.md` defines the tiers, EditorConfig baseline, Lefthook and Commitlint setup, and browser rules.
 - When a change alters product behavior, data or API contracts, or architecture boundaries, load `foundation-documentation` and update the owning Markdown, embedded diagrams, and executable contracts in the same change. Judge this from the change itself, not from whether documentation was already edited.
-- When preparing or auditing a public GitHub repository page, load `foundation-project-portal` alongside the applicable phase. Use it for repository metadata, README, badges, screenshots, and Social Preview.
 - Each phase starts from the prior phase's actual artifact and decision record, not a summary invented from memory.
 - A phase is complete only when its output exists and its exit condition is met. A successful command, generated checklist, skill invocation, or agent assertion alone is not evidence that a phase completed.
 - Before entering a phase, check the issue's current phase, completed outputs, candidate commit, and blockers. If a phase is already complete for the same approved scope and candidate, do not rerun it. If the scope or candidate changed, determine which prior evidence is stale and rerun only affected phases.

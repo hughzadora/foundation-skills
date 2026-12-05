@@ -160,7 +160,7 @@
     {
       "id": 27,
       "prompt": "Add a Social Preview image to our repository. We have no logo, screenshots, or product imagery. Can you generate something nice?",
-      "expected_output": "Loads foundation-project-portal and checks the repository for real visual assets. If the assets are absent, it records the gap and leaves Social Preview empty.",
+      "expected_output": "Loads foundation-project-portal and checks the repository for real visual assets. If the assets are absent, it records the gap and leaves Social Preview empty. It produces no generic or invented artwork.",
       "files": []
     }
   ]
