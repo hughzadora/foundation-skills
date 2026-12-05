@@ -27,6 +27,6 @@ This phase defines what the user will experience. It is separate from rapid prot
 
 For non-visual work, do not invent a screen. Produce the smallest useful visual representation of the workflow or state model when it helps; otherwise record the interface and behavior contract in the issue and mark HTML UI design N/A with a reason.
 
-When a design decision changes an existing accepted product or architecture document, load `foundation-documentation`: update the owning Markdown and embedded Mermaid in the same change and supersede the replaced decision instead of rewriting its history.
+When a design decision changes an accepted product or architecture decision, load `foundation-documentation`: update the owning Markdown and embedded Mermaid in the same change and supersede the replaced decision instead of rewriting its history. Decide this from the decision, not from whether a document was already edited.
 
 The HTML artifact is a design reference, not production code. Keep it out of the production bundle and remove it after implementation unless it is deliberately retained as a design artifact.
