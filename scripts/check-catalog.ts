@@ -45,7 +45,7 @@ const types = ["principle", "framework", "tool"] as const;
 const lines = [
   "<!-- Generated from catalog.json by scripts/check-catalog.ts; do not edit. -->",
   "",
-  "# Principles, frameworks, and tools",
+  "# Engineering principles, frameworks, and tools",
   "",
 ];
 for (const type of types) {

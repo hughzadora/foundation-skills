@@ -15,7 +15,7 @@ Principles, frameworks, and tools used by this repository are listed in the [cat
 | [`foundation`](skills/foundation/SKILL.md) | Personal engineering preferences, upstream-first decisions, quality, and harness independence. |
 | [Architecture and dead-code guidance](skills/foundation/references/architecture-and-dead-code.md) | Language-aware dependency-boundary, cycle, and unused-code checks. |
 | [Verification tiers and commit hygiene](skills/foundation/references/verification-tiers.md) | Issue-scope verification, fast local and affected checks, parent integration, conditional full PR/browser tiers; EditorConfig, Lefthook, and Commitlint. |
-| [`foundation-workflow`](skills/foundation-workflow/SKILL.md) | Lightweight router for the separate lifecycle skills. It does not replace them. |
+| [`foundation-workflow`](skills/foundation-workflow/SKILL.md) | Routes lifecycle work, requires harness-native TODOs, and records phase handoffs. |
 | [`foundation-migration`](skills/foundation-migration/SKILL.md) | Inventory and Owner-approved path for migrating an existing project before normal workflow phases. |
 | [`foundation-versioning`](skills/foundation-versioning/SKILL.md) | SemVer, changelog, and immutable tag guidance for versioned artifacts. |
 | [`foundation-project-operations`](skills/foundation-project-operations/SKILL.md) | Terminal-first Issue, branch, commit, PR, and checks workflow without GitHub Projects. |

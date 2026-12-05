@@ -1,6 +1,6 @@
 <!-- Generated from catalog.json by scripts/check-catalog.ts; do not edit. -->
 
-# Principles, frameworks, and tools
+# Engineering principles, frameworks, and tools
 
 ## Principle
 
