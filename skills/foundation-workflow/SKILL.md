@@ -15,6 +15,11 @@ This skill routes work. It does not contain the detailed instructions for each p
 
 If uncertain, choose the smaller process that still proves the outcome.
 
+## Choose the project entry path
+
+- **New project:** continue with the phase sequence below.
+- **Existing project migration:** inspect the existing issue and recorded migration evidence first. If migration is incomplete or its evidence is stale for the approved scope/candidate, load `foundation-migration`; otherwise resume at the first applicable phase that is not complete and whose entry criteria are satisfied. Migration owns inventory, explicit Owner disposition, rollback protection, and migration verification. Do not duplicate migration instructions or repeat a completed migration with valid evidence.
+
 ## Phase sequence
 
 For substantial work, move through these distinct skills in order. Load one phase skill at a time. Keep each phase's detailed method in that skill, not duplicated here.
@@ -49,6 +54,8 @@ For substantial work, add this compact checklist to the existing GitHub issue. M
 
 Do not create a second tracker, a workflow database, or mandatory documents for each checkbox. Link the actual issue, design HTML, test evidence, and PR.
 
+- **Versioning:** when the requested delivery includes a version or release decision for a versioned artifact, consult `foundation-versioning` before final verification so the authoritative version and applicable changelog change are part of the verified candidate and can be reviewed with the PR. If no version or release decision is part of the requested delivery, do not add one solely because the artifact has a version source. Create an annotated version tag only after the accepted change is merged and the exact verified commit is known. This is not a required release process for trivial or unversioned changes.
+
 ## Poteto / pstack integration
 
 When the host has Poteto Mode/pstack, use its upstream playbooks for the matching work: Prototype for throwaway experiments, Feature for design ownership and implementation coordination, Refactoring for behavior-preserving cleanup, and Opening a PR for Git delivery. Use the relevant principle leaf skills rather than copying them into this repository. Do not modify pstack or require its Cursor-specific tools, Task model slugs, worker files, or control plugins. In other harnesses, the Foundation phase skills are the complete portable workflow.
@@ -60,9 +67,13 @@ Foundation's explicit user preferences take precedence where they differ from a 
 - Use the existing GitHub issue as the durable workflow record. If the work has no issue, create one for a substantial change before implementation.
 - Keep the phase checklist, approved decisions, links to temporary artifacts, verification evidence, and blockers in that issue. Do not create a second task database or a pile of mandatory documents.
 - Each phase starts from the prior phase's actual artifact and decision record, not a summary invented from memory.
-- A phase is complete only when its output exists and its exit condition is met. The next phase owns a fresh, narrow task brief pointing to those outputs.
-- Preserve the approved scope. A discovery that changes product behavior returns to the relevant decision phase; it does not get silently implemented.
-- Use the host's native Skill invocation when available. Otherwise read the exact phase `SKILL.md` and follow it. Never assume a skill ran merely because its name appears in this router.
+- A phase is complete only when its output exists and its exit condition is met. A successful command, generated checklist, skill invocation, or agent assertion alone is not evidence that a phase completed.
+- Before entering a phase, check the issue's current phase, completed outputs, candidate commit, and blockers. If a phase is already complete for the same approved scope and candidate, do not rerun it. If the scope or candidate changed, determine which prior evidence is stale and rerun only affected phases.
+- After a phase meets its exit criteria, first record that phase's actual artifact, candidate revision, evidence, and the next applicable phase as `handoff pending` in the issue. Then, in the same active agent session, invoke that next Skill using the host's native Skill mechanism and pass those concrete handoff details. Record the invocation as started only after it actually occurs. This ordering allows a resumed session to distinguish completed work from an unstarted handoff.
+- Pause automatic progression for Owner approval of material decisions or required human inspection; request the specific action and record it as pending without fabricating approval. Record `user testing not run` and prepare the task script when participants are unavailable; continue safe work that does not claim user testing passed. If representative-user testing is an explicit acceptance criterion, keep final acceptance and PR delivery pending until the required evidence exists, even while other safe phases continue. After a required human action is evidenced, resume from the first incomplete phase without rerunning completed work.
+- Do not start another writer for the same issue and branch while a phase is active. The issue records ownership and status, but it is not a concurrency lock; if another writer or conflicting candidate is detected, pause and reconcile before making changes.
+- A handoff may not loop back to an already completed phase unless new evidence invalidates its output. If a phase cannot progress, record the blocker and next required action, then stop. Do not repeat a no-progress phase invocation.
+- Use the host's native Skill invocation when available. Otherwise read the exact phase `SKILL.md` and follow it. If native invocation is unavailable but the exact Skill file is readable, load it and continue in-session, recording direct loading. If it cannot be loaded, report that automatic progression is unavailable, name the next Skill and its required issue/artifact inputs, and stop at the boundary. Never claim an invocation or completion that did not occur.
 
 ## Small-project escape hatch
 

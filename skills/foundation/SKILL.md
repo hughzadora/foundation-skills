@@ -69,5 +69,6 @@ The stages are intent distillation, brainstorming when needed, rapid prototype, 
 
 ## References
 
+- [Architecture and dead-code governance](references/architecture-and-dead-code.md) — language-aware dependency-boundary, cycle, and unused-code checks.
 - [Engineering standards](references/engineering-standards.md) — preferred web stack, UI/UX principles, Cloudflare options, delivery, local execution, and acceptance criteria.
 - [Foundation starter](https://github.com/hughzadora/foundation) — optional upstream-generated TanStack Start and Turborepo project template.

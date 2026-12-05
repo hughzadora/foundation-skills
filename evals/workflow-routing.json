@@ -30,6 +30,54 @@
       "prompt": "All browser tests pass. Tell me whether real users liked the new checkout.",
       "expected_output": "Does not infer user satisfaction from automated tests. Reports that actual user testing requires real participants and evidence.",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "We are replacing our existing app with the Foundation template. Start migrating it.",
+      "expected_output": "Routes first to foundation-migration, inventories behavior, code, dependencies, data, assets, pipelines, runtime, and architecture, then blocks destructive work until the Owner records retain/replace/retire decisions and a verified rollback tag exists.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "The migration phase is complete in issue #42. Continue the approved project workflow from its recorded evidence.",
+      "expected_output": "Reads the actual issue and migration artifacts, does not rerun migration, resumes at the first incomplete applicable lifecycle phase, records the handoff, and invokes its Skill in-session when the host supports native invocation.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Implementation in issue #42 is complete and its output and tests are recorded. Continue automatically.",
+      "expected_output": "Checks recorded issue state and candidate, then invokes the next applicable integration-testing Skill in the same active session; it does not treat the implementation Skill invocation or a checklist as completion evidence.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "The phase output and next phase are recorded, but the session ended before the next Skill was invoked. Resume issue #42.",
+      "expected_output": "Detects the completed prior phase and pending handoff, loads the actual output and issue evidence, invokes only the pending next phase, and avoids rerunning completed work or starting a second writer.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Verification passed, but the required human UI inspection has not happened. Continue to the PR phase anyway.",
+      "expected_output": "Pauses at the human inspection gate, requests real human inspection, records it as pending, and does not claim completion or invoke the PR phase until evidence is recorded.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "The host cannot invoke another Skill natively, but the exact next Skill SKILL.md is readable. Continue this session.",
+      "expected_output": "Loads the exact next phase SKILL.md and continues in-session, recording direct loading rather than claiming a native Skill invocation.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "The host cannot invoke another Skill and the exact next Skill SKILL.md is unavailable. Continue the workflow.",
+      "expected_output": "Pauses at the handoff boundary, reports automatic invocation and direct loading are unavailable, and names the next Skill plus its required issue/artifact inputs for safe resume.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "The integration-testing Skill recorded 'user testing not run' because no representative participants are available. Continue safe work to cleanup.",
+      "expected_output": "Accepts the explicit unavailable-participant status from foundation-integration-testing, does not claim user testing passed, does not wait for unavailable participants, and hands off to foundation-refactoring if other exit criteria pass.",
+      "files": []
     }
   ]
 }

@@ -10,7 +10,7 @@ This is the final quality pass. Verify the exact committed candidate, not an ear
 ## Process
 
 1. Pin the candidate commit and compare the complete diff with the intended base. Check scope, unrelated changes, generated files, comments, suppressions, secrets, dependency and license changes.
-2. Run the repository's declared format, lint, type, unit, integration, build, browser, accessibility, and security checks that apply. Do not add a custom verification framework when native tools already cover the requirement.
+2. Run the repository's declared format, lint, type, unit, integration, build, browser, accessibility, and security checks that apply. For JS/TS projects, run the configured `dependency-cruiser` contracts and `Knip` dead-code checks; for Python projects, run configured `import-linter` contracts and `Vulture` dead-code checks. Do not install tools for an unrelated language or add a custom verification framework when native tools already cover the requirement. Review findings before removal and record justified exclusions.
 3. Run browser checks against the production build or the closest real deployment artifact. Exercise the main user journey and relevant failure/recovery paths.
 4. Manually inspect the rendered product at representative desktop and mobile sizes. Check hierarchy, spacing, typography, responsive behavior, keyboard focus, reduced motion, empty/error states, and visual consistency with the approved HTML design.
 5. Review the final code for unnecessary complexity, hardcoding, duplicated logic, hidden fallbacks, unsafe boundaries, unhandled concurrency, weak assertions, and unused dependencies.
@@ -24,4 +24,4 @@ Record the tested commit, commands and results, browser scenarios, accessibility
 
 ## Exit criteria
 
-All required checks pass on the final candidate, the real artifact has been inspected, actionable review findings are resolved or explicitly accepted, and any missing human/user validation is disclosed. Hand off to `foundation-pull-request`.
+All required checks pass on the final candidate, the real artifact has been inspected, and actionable review findings are resolved or explicitly accepted. Disclose missing human or user validation, but do not treat disclosure as satisfying a required gate: if required human inspection, approval, or representative-user evidence is missing, record it as pending and stop final acceptance and handoff to `foundation-pull-request`. Safe independent work may continue when it does not claim the missing gate passed. For non-user-facing work, mark human UI inspection N/A with a reason. Hand off to `foundation-pull-request` only after all required gates are satisfied.

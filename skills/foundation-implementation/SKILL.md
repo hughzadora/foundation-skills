@@ -14,6 +14,7 @@ Implement the approved behavior in the existing project. The design and intent b
 - Build the smallest complete working slice. Do not add speculative features, compatibility layers, abstractions, or alternate implementations.
 - Do not add comments or new unit tests in this first pass. The later cleanup phase owns necessary rationale comments and focused unit-test coverage. Keep the implementation readable through names, types, and structure.
 - Run the existing relevant unit-test suite as regression coverage to ensure prior behavior remains intact. Do not substitute lint or type checking for behavior tests.
+- When applicable architecture contracts are already configured, run `dependency-cruiser` for JavaScript/TypeScript or `import-linter` for Python while adding imports. Respect approved dependency directions and resolve any newly introduced cycles before handoff. Do not add these tools solely for a small feature; record existing baseline failures rather than expanding scope.
 - Do not expand this phase into integration-test design, broad code cleanup, or final review. Those have separate phases.
 - If the existing unit tests expose a regression, fix it before continuing. Do not weaken or delete assertions to make the run green.
 - The primary agent owns the design, scope, integration, and final verification. Delegate implementation only when work can be isolated into a precise task with named files, data shapes, and observable success criteria. Keep one writer per branch/worktree.
