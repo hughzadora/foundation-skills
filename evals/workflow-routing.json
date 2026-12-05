@@ -63,8 +63,14 @@
     },
     {
       "id": 11,
-      "prompt": "The next Skill is unavailable in this host. Continue the workflow.",
-      "expected_output": "Reports that in-session automatic invocation is unavailable, names the next Skill and the concrete issue/artifact inputs needed, and stops honestly at the handoff boundary without claiming it ran.",
+      "prompt": "The host cannot invoke another Skill natively, but the exact next Skill SKILL.md is readable. Continue this session.",
+      "expected_output": "Loads the exact next phase SKILL.md and continues in-session, recording direct loading rather than claiming a native Skill invocation.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "The host cannot invoke another Skill and the exact next Skill SKILL.md is unavailable. Continue the workflow.",
+      "expected_output": "Pauses at the handoff boundary, reports automatic invocation and direct loading are unavailable, and names the next Skill plus its required issue/artifact inputs for safe resume.",
       "files": []
     },
     {
