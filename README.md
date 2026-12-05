@@ -11,6 +11,7 @@ Foundation Skills applies personal engineering preferences through a phase-based
 | Skill | Purpose |
 | --- | --- |
 | [`foundation`](skills/foundation/SKILL.md) | Personal engineering preferences, upstream-first decisions, quality, and harness independence. |
+| [Architecture and dead-code guidance](skills/foundation/references/architecture-and-dead-code.md) | Language-aware dependency-boundary, cycle, and unused-code checks. |
 | [`foundation-workflow`](skills/foundation-workflow/SKILL.md) | Lightweight router for the separate lifecycle skills. It does not replace them. |
 | [`foundation-migration`](skills/foundation-migration/SKILL.md) | Inventory and Owner-approved path for migrating an existing project before normal workflow phases. |
 | [`foundation-quick-change`](skills/foundation-quick-change/SKILL.md) | One-pass path for trivial, low-risk changes. |
