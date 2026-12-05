@@ -10,7 +10,7 @@ Use the GitHub Issue as the task record. Express its type, priority, and workstr
 ## Establish the issue and branch
 
 1. Confirm the repository, target base, current branch, worktrees, and working-tree status. Inspect the issue, open or merged PRs, and existing issue-linked branches before creating anything. Resume recorded work rather than duplicating it. Do not write to a branch or worktree another writer owns; the issue is a record, not a lock.
-2. Reuse or create the canonical issue with a searchable title, bounded scope, and observable acceptance criteria. Use `gh issue list`, `gh issue create`, and `gh issue edit`. Apply native metadata when creating or editing: `--type` for the Issue Type, `--milestone` for the milestone, and `--parent`/`--add-sub-issue` plus `--add-blocked-by`/`--add-blocking` for relationships. Set repository Issue Fields (for example priority and workstream) with the GraphQL `setIssueFieldValue` mutation described below; labels are auxiliary only. If a release or a paired repository has its own issue, cross-link it and record the native relationship instead of treating it as the canonical issue for this change.
+2. Reuse or create the canonical issue with a searchable title, bounded scope, and observable acceptance criteria. Use `gh issue list`, `gh issue create`, and `gh issue edit`. Apply native metadata when creating or editing: `--type` for the Issue Type and `--milestone` for the milestone. For relationships, use the flag that matches the command: `gh issue create` accepts `--parent`, `--blocked-by`, and `--blocking`; `gh issue edit` accepts `--parent`, `--add-sub-issue`, `--add-blocked-by`, and `--add-blocking`. Set repository Issue Fields (for example priority and workstream) with the GraphQL `setIssueFieldValue` mutation described below; labels are auxiliary only. If a release or a paired repository has its own issue, cross-link it and record the native relationship instead of treating it as the canonical issue for this change.
 3. Verify the branch is linked before starting substantial implementation. From a clean checkout of the task repository, use the native commands below. Reuse a suitable existing branch shown by `--list`; if the host, permissions, or remote state prevents verifying the link, report the blocker instead of substituting a branch name or a comment for a GitHub relationship.
 
 ```sh
@@ -34,7 +34,7 @@ gh api graphql -f query='query($owner:String!,$name:String!){
 }' -f owner="${repo%/*}" -f name="${repo#*/}"
 ```
 
-Set the type and single-select fields. Use the IDs returned by the read above; `setIssueFieldValue` takes one entry per field.
+Set the type and single-select fields. Use the IDs returned by the read above; `setIssueFieldValue` takes one entry per field. The mutations need the issue's node ID, so read it first (`gh api "repos/$repo/issues/$issue" --jq .node_id`).
 
 ```sh
 gh api graphql -f query='mutation($i:ID!,$t:ID!,$f:ID!,$o:ID!){
@@ -61,7 +61,14 @@ gh api graphql -f query='query($o:String!,$r:String!,$n:Int!){
 }' -f o="${repo%/*}" -f r="${repo#*/}" -F n="$issue"
 ```
 
-An empty `issueType`, missing Issue Field values, or empty relationships are gaps to fix, not acceptable defaults.
+An empty `issueType` or missing Issue Field values are gaps to fix, not acceptable defaults. Relationships are not a checklist: record the sub-issue, parent, and blocked-by/blocking links that actually apply, and an independent issue legitimately has none. A missing link that the task does require is a gap.
+
+Once a PR is connected, GitHub may clear `linkedBranches`, so treat either a linked branch or a connected PR as the Development link. Confirm the PR connection from the issue timeline or the branch's associated PRs:
+
+```sh
+gh api "repos/$repo/issues/$issue/timeline" --paginate --jq '.[] | select(.event=="connected" or .event=="referenced")'
+gh api graphql -f query='query($o:String!,$r:String!,$b:String!){repository(owner:$o,name:$r){ref(qualifiedName:$b){name associatedPullRequests(first:5){nodes{number state url}}}}}' -f o="${repo%/*}" -f r="${repo#*/}" -f b="refs/heads/$branch"
+```
 
 ### Metadata fallback
 
@@ -78,11 +85,12 @@ gh issue view "$issue" -R "$repo" --json number,url,state,issueType,milestone,la
 - In the issue, record the current phase, approved decisions, artifacts, blockers, candidate SHA, actual verification results, and the next action. Keep durable handoff and resume state there, not in a local tracker.
 - Inspect staged changes and make focused commits that reference the issue, for example `Refs #42` in the commit body (`Refs OWNER/REPO#42` across repositories). Verify the candidate before pushing.
 - With authorization, push the issue-linked branch and open a PR against the intended base with `gh pr create`. Use `Closes #42` for a same-repository issue or `Closes OWNER/REPO#42` for a cross-repository issue when the PR should close it. Use a separate keyword for each issue to be closed. GitHub interprets closing keywords in the PR body when the PR targets the repository's default branch. For a non-default target or explicitly deferred closure, record the issue URL, expected closure path, and any missing native link; a text mention alone is not evidence of a closure link. Never change the intended base just to trigger closure.
-- Include the candidate SHA, verification actually run, failures or missing checks, and relevant limitations. Compare `headRefOid` with the verified candidate SHA, and compare `closingIssuesReferences` against the canonical issue's URL; an issue number alone is ambiguous across repositories. Confirm the PR appears in the issue's Development section via the issue's `linkedBranches`/connected PRs, not only as a text mention. If the candidate changed, reverify it before delivery. If an expected link is missing, correct and recheck it before claiming the delivery chain is linked.
+- Include the candidate SHA, verification actually run, failures or missing checks, and relevant limitations. Compare `headRefOid` with the verified candidate SHA, and compare `closingIssuesReferences` against the canonical issue's URL; an issue number alone is ambiguous across repositories. Confirm the PR is connected in the issue's Development section (linked branch or connected PR), not only as a text mention. If the candidate changed, reverify it before delivery. If an expected link is missing, correct and recheck it before claiming the delivery chain is linked.
 
 ```sh
 gh pr view "$pr" -R "$repo" --json url,state,baseRefName,headRefName,headRefOid,closingIssuesReferences,statusCheckRollup
 gh pr checks "$pr" -R "$repo" --required
+gh api "repos/$repo/issues/$issue/timeline" --paginate --jq '.[] | select(.event=="connected") | {type:.subject.type, number:.subject.number, state:.subject.state}'
 ```
 
 Use the configured rules for the target branch and distinguish passing, pending, failing, and unreported checks. An empty check list or a mergeable PR is not proof that checks passed. Do not bypass required checks or merge without the applicable authorization. When authorized, use the repository's allowed merge method and pass `--match-head-commit "$candidate_sha"` to `gh pr merge` so a changed PR head cannot be merged on stale evidence.
