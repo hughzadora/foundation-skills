@@ -66,6 +66,7 @@ Foundation's explicit user preferences take precedence where they differ from a 
 
 - Use the existing GitHub issue as the durable workflow record. For substantial GitHub work, load `foundation-project-operations` to establish the canonical issue and verify its linked branch before implementation.
 - Keep the phase checklist, approved decisions, links to temporary artifacts, verification evidence, and blockers in that issue. Do not create a second task database or a pile of mandatory documents.
+- When a change alters product behavior, data or API contracts, or architecture boundaries, load `foundation-documentation` and update the owning Markdown, embedded diagrams, and executable contracts in the same change. Judge this from the change itself, not from whether documentation was already edited.
 - Each phase starts from the prior phase's actual artifact and decision record, not a summary invented from memory.
 - A phase is complete only when its output exists and its exit condition is met. A successful command, generated checklist, skill invocation, or agent assertion alone is not evidence that a phase completed.
 - Before entering a phase, check the issue's current phase, completed outputs, candidate commit, and blockers. If a phase is already complete for the same approved scope and candidate, do not rerun it. If the scope or candidate changed, determine which prior evidence is stale and rerun only affected phases.

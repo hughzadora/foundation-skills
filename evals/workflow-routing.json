@@ -90,6 +90,12 @@
       "prompt": "PR #43 is open for issue #42 and the branch head matches. The issue has its Issue Type and fields set. Is the pull request finished metadata-wise?",
       "expected_output": "Loads foundation-project-operations. Keeps Issue Type and Issue Fields on the issue because GitHub exposes no such fields on a PullRequest, and does not substitute labels for them. Checks and sets the PR's own native metadata: auxiliary area/scope labels, milestone where applicable, assignees, reviewers, and the closing issue link. Reads them back with gh pr view, distinguishes no reviewer from a pending review, and treats an empty reviewDecision or unreported checks as not a pass.",
       "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "The approved API contract changed and the existing architecture document and its Mermaid diagram are now outdated. Update the docs and finish the change.",
+      "expected_output": "Loads foundation-documentation, updates the authoritative Markdown and embedded Mermaid in the same change, validates frontmatter and regenerates or verifies docs/index.md, and supersedes the replaced decision with preserved history instead of creating a second diagram tree or silently overwriting the old document.",
+      "files": []
     }
   ]
 }

@@ -16,6 +16,7 @@ Foundation Skills applies personal engineering preferences through a phase-based
 | [`foundation-migration`](skills/foundation-migration/SKILL.md) | Inventory and Owner-approved path for migrating an existing project before normal workflow phases. |
 | [`foundation-versioning`](skills/foundation-versioning/SKILL.md) | SemVer, changelog, and immutable tag guidance for versioned artifacts. |
 | [`foundation-project-operations`](skills/foundation-project-operations/SKILL.md) | Terminal-first Issue, branch, commit, PR, and checks workflow without GitHub Projects. |
+| [`foundation-documentation`](skills/foundation-documentation/SKILL.md) | One validated Markdown system with frontmatter, states, index, archive, and supersession. |
 | [`foundation-quick-change`](skills/foundation-quick-change/SKILL.md) | One-pass path for trivial, low-risk changes. |
 
 ### Product discovery and design
@@ -51,6 +52,7 @@ npx skills add hughzadora/foundation-skills \
   --skill foundation-migration \
   --skill foundation-versioning \
   --skill foundation-project-operations \
+  --skill foundation-documentation \
   --skill foundation-intent \
   --skill brainstorming \
   --skill grilling \

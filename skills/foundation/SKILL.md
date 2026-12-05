@@ -65,6 +65,9 @@ The stages are intent distillation, brainstorming when needed, rapid prototype, 
 - `foundation-refactoring` simplifies code and adds necessary comments and focused unit tests.
 - `foundation-verification` performs the second full verification and inspection.
 - `foundation-pull-request` prepares the final GitHub delivery.
+- `foundation-versioning` prepares SemVer, changelog, and immutable tags for versioned artifacts.
+- `foundation-project-operations` runs the terminal-first GitHub Issue, branch, commit, PR, and check workflow.
+- `foundation-documentation` maintains the validated Markdown documentation lifecycle, index, archive, and supersession.
 - `foundation-quick-change` bypasses unnecessary ceremony for small work.
 
 ## References
