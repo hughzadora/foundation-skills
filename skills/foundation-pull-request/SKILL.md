@@ -31,10 +31,9 @@ Link the approved design and temporary prototype only when they help reviewers. 
 
 ## Git hygiene
 
-- Push the task branch and open the PR against the correct base.
-- Keep one writer per branch/worktree. Do not create redundant branches or worktrees.
-- After merge, remove only task-owned merged worktrees and branches, using safe native Git operations. Never force-clean or discard unknown work.
-- Do not merge, deploy, release, or publish without the required authorization.
+- On GitHub, load `foundation-project-operations` for the verified Issue–branch–PR chain, remote checks, merge confirmation, and safe cleanup.
+- For other hosts, use the project's native Git and PR workflow. Keep one writer per branch/worktree and preserve unknown or unmerged work.
+- Do not push, merge, deploy, release, or publish without the applicable authorization.
 
 ## Exit criteria
 
